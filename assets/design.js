@@ -1,0 +1,62 @@
+/* ============================================================
+   design.js – Design-Umschalter wie in Kara: Klassisch · Blüte (siehe designs.css).
+   Die Wahl steht in localStorage «turtle.design.v1»; design-start.js setzt sie schon
+   im <head>. Bei einer gelösten Kursaufgabe ruft der Kursmodus window.TurtleDesign.erfolg()
+   auf: In Blüte steigen dann Blumen auf (wie in Kara).
+   ============================================================ */
+(function () {
+  "use strict";
+
+  var SCHLUESSEL = "turtle.design.v1";
+  var DESIGNS = [
+    { id: "klassisch", name: "Klassisch", icon: "▦" },
+    { id: "bluete", name: "Blüte", icon: "✿" }
+  ];
+  var root = document.documentElement;
+  var KEINE_BEWEGUNG = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function aktuell() { return root.getAttribute("data-design") || "klassisch"; }
+  function speichern(id) { try { localStorage.setItem(SCHLUESSEL, id); } catch (e) { /* gesperrt */ } }
+
+  function anwenden(id) {
+    if (DESIGNS.map(function (d) { return d.id; }).indexOf(id) < 0) id = "klassisch";
+    if (id === "klassisch") root.removeAttribute("data-design"); else root.setAttribute("data-design", id);
+    beschriften();
+  }
+
+  /* ---------- Knopf ---------- */
+  var knopf = document.createElement("button");
+  knopf.type = "button"; knopf.className = "design-knopf";
+  function beschriften() {
+    var i = Math.max(0, DESIGNS.map(function (d) { return d.id; }).indexOf(aktuell()));
+    var n = DESIGNS[(i + 1) % DESIGNS.length];
+    knopf.textContent = DESIGNS[i].icon + " " + DESIGNS[i].name;
+    knopf.dataset.ziel = n.id;
+    knopf.title = "Zum Design «" + n.name + "» wechseln";
+    knopf.setAttribute("aria-label", "Design wechseln, jetzt: " + DESIGNS[i].name + ", als Nächstes: " + n.name);
+  }
+  knopf.addEventListener("click", function () { var z = knopf.dataset.ziel; speichern(z); anwenden(z); });
+  document.body.appendChild(knopf);
+  beschriften();
+  window.addEventListener("storage", function (ev) { if (ev.key === SCHLUESSEL && ev.newValue) anwenden(ev.newValue); });
+
+  /* ---------- Aufsteigende Blumen bei Erfolg ---------- */
+  var FIGUREN = { bluete: ["🌸", "🌷", "💖", "✨", "🦋"] };
+  function erfolg() {
+    var set = FIGUREN[aktuell()];
+    if (!set || KEINE_BEWEGUNG) return;
+    for (var i = 0; i < 14; i++) (function (i) {
+      setTimeout(function () {
+        var e = document.createElement("span");
+        e.className = "design-aufstieg"; e.setAttribute("aria-hidden", "true");
+        e.textContent = set[Math.floor(Math.random() * set.length)];
+        e.style.left = (4 + Math.random() * 90) + "vw";
+        e.style.fontSize = (1.6 + Math.random() * 1.8) + "rem";
+        document.body.appendChild(e);
+        setTimeout(function () { e.remove(); }, 3100);
+      }, i * 120);
+    })(i);
+  }
+
+  window.TurtleDesign = { erfolg: erfolg, aktuell: aktuell };
+})();

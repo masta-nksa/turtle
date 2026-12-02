@@ -23,6 +23,7 @@ assets/befehle.js         Kurzbeschreibung der Befehle für die Kurzhilfe (ohne 
 assets/kurs.js            Kursadresse auflösen, kurs.json prüfen, Texte zerlegen (ohne DOM)
 assets/pruefung.js        Zeichnung mit dem Zielbild vergleichen, Zielbild-Werkzeug (ohne DOM)
 assets/kursmodus.js       Kursmodus: Reihen, Aufgaben, Fortschritt (nur mit ?kurs=…)
+assets/design*.js/.css    Designs Klassisch und Blüte mit Umschalter (wie in Kara)
 laufzeit/skulpt.html      führt das Programm aus (Sandbox-iframe)
 sw.js                     Service Worker für den Offline-Betrieb
 vendor/                   Skulpt 1.2.0, CodeMirror 5.65.18, lz-string 1.5.0 (mit Lizenzen)
@@ -65,6 +66,17 @@ vendor/                   Skulpt 1.2.0, CodeMirror 5.65.18, lz-string 1.5.0 (mit
   sie beim Antippen zurück. Die normale Ansicht und das Vollbild «Programm» haben je eine eigene
   Grösse; im Vollbild ist die Vorgabe 167 %, gut lesbar am Beamer. Beides merkt sich der Browser.
   Strg/⌘ + Plus vergrössert wie gewohnt die ganze Seite.
+
+## Designs
+
+Wie in Kara wechselt ein Knopf oben rechts (am Handy unten rechts) zwischen **Klassisch** und
+**Blüte** (pastell, immer hell, auch der Editor). Die Wahl steht in `turtle.design.v1`; ohne Wahl
+gilt Klassisch. `assets/design-start.js` setzt das Design schon im `<head>` (kein Aufblitzen),
+`assets/design.js` baut den Knopf, `assets/designs.css` enthält den Block `html[data-design="bluete"]`
+(überschreibt die Variablen aus `basis.css` und `turtle.css`, zuletzt geladen). Im Vollbild ist der
+Knopf ausgeblendet. Löst man eine Kursaufgabe mit passender Zeichnung, steigen in Blüte Blumen auf
+(`TurtleDesign.erfolg()`, nicht bei «Bewegung reduzieren»). Ein weiteres Design: Block in
+`designs.css`, Eintrag in `DESIGNS` (`design.js`) und in `design-start.js` freigeben.
 
 ## Kurzhilfe
 
@@ -331,6 +343,7 @@ löschen, die länger nicht besucht wurden; wichtige Programme darum herunterlad
 | `turtle.programme.v1` | alle Programme und welches offen ist |
 | `turtle.tempo.v1` | Stellung des Tempo-Reglers |
 | `turtle.koordinaten.v1` | Koordinatensystem ein/aus |
+| `turtle.design.v1` | Design (Klassisch oder Blüte) |
 | `turtle.schrift.v1` | Schriftgrösse im Editor, normal und im Vollbild (in px) |
 | `turtle.kurs.<kurs>.v1` | im Kurs: Programm je Aufgabe, erledigt (geprüft/selbst), Teile (gestartet, Zielbild, Antworten auf `vorher`/`nachher`), Vorhersagen, zuletzt offene Aufgabe, Karte eingeklappt; `<kurs>` z. B. `turtle-aufgaben/beispiel` |
 

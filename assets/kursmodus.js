@@ -590,6 +590,7 @@
         return;
       }
       pruefungZeigen("ok", "Geschafft", ["Die Zeichnung passt zum Zielbild." + (n ? "" : " Das war die letzte Aufgabe.")], naechsteKnopf());
+      if (window.TurtleDesign) window.TurtleDesign.erfolg();   // in Blüte steigen Blumen auf
       return;
     }
     var s = [];

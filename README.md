@@ -69,7 +69,8 @@ vendor/                   Skulpt 1.2.0, CodeMirror 5.65.18, lz-string 1.5.0 (mit
 
 ## Designs
 
-Wie in Kara wechselt ein Knopf oben rechts (am Handy unten rechts) zwischen **Klassisch** und
+Wie in Kara wechselt ein Knopf oben rechts (am Handy unten rechts; im Kurs als letzter Knopf in der
+Leiste mit «Übersicht» und «Konzepte») zwischen **Klassisch** und
 **Blüte** (pastell, immer hell, auch der Editor). Die Wahl steht in `turtle.design.v1`; ohne Wahl
 gilt Klassisch. `assets/design-start.js` setzt das Design schon im `<head>` (kein Aufblitzen),
 `assets/design.js` baut den Knopf, `assets/designs.css` enthält den Block `html[data-design="bluete"]`

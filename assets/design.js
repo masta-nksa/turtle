@@ -38,6 +38,20 @@
   knopf.addEventListener("click", function () { var z = knopf.dataset.ziel; speichern(z); anwenden(z); });
   document.body.appendChild(knopf);
   beschriften();
+
+  // Im Kurs stehen oben rechts schon Knöpfe (Übersicht, Konzepte, ⋯): dort reiht sich der Knopf ein,
+  // statt darüber zu schweben. Der Kursmodus setzt «im-kurs» erst nach dem Laden des Kurses.
+  function platzieren() {
+    var leiste = document.getElementById("kursLeiste");
+    var imKurs = document.body.classList.contains("im-kurs") && leiste && !leiste.hidden;
+    var ziel = imKurs ? leiste : document.body;
+    if (knopf.parentNode !== ziel) ziel.appendChild(knopf);
+    knopf.classList.toggle("in-leiste", !!imKurs);
+  }
+  var beobachter = new MutationObserver(platzieren);
+  beobachter.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  if (document.getElementById("kursLeiste")) beobachter.observe(document.getElementById("kursLeiste"), { attributes: true, attributeFilter: ["hidden"] });
+  platzieren();
   window.addEventListener("storage", function (ev) { if (ev.key === SCHLUESSEL && ev.newValue) anwenden(ev.newValue); });
 
   /* ---------- Aufsteigende Blumen bei Erfolg ---------- */

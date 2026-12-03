@@ -29,8 +29,12 @@ Fachliche Doku (Aufbau, Bedienung, Speichern, Teilen): siehe `README.md`.
   als Text (textContent), streng prüfen (`kurs.js`). Geprüft wird nur die Zeichnung (`pruefung.js`),
   nie der Code; keine Lösungen in Kurs-Repos. Neue Felder im Format: in `kurs.js` prüfen und im
   README («Aufgabenformat») dokumentieren.
-- Doku (`befehle.js`, `doku.js`): Beispiele nie einfügen oder kopierbar machen (abtippen). Jedes
-  Beispiel muss mit `from turtle import *` davor im Tool fehlerfrei laufen.
+- Doku (`befehle.js`, `doku.js`): zwei Bereiche, «Befehle» (Kurzreferenz, Aufruf in
+  Python-Schreibweise, freiwillige Parameter mit `=`) und «Konzepte» (Erklärung, Beispiel,
+  Stolpersteine). Beispiele kopierbar, aber nie automatisch einfügen. In der Kurzreferenz nur
+  Beispiele ohne Vorbedingung (keine Tasten, Klicks, Eingaben); die erklären die Konzepte. Jeder
+  Codeblock muss mit `from turtle import *` davor im Tool fehlerfrei laufen. Konzepte liegen im
+  Tool; Kurse verlinken per id und ergänzen nur.
 - Nichts darf beim Tippen oder Ausführen das Layout darüber verschieben (feste Höhen für
   wechselnde Statuszeilen).
 - Offline: neue Dateien in `DATEIEN` in `sw.js` eintragen; `vendor/` geändert → `VERSION` hochzählen.
@@ -51,7 +55,7 @@ Scratchpad-Ordner mit Symlinks auf beide Repos; Lernpfad, Weiter/Zurück, Übers
 Vorhersage mit «Ohne Vorhersage starten», Fragen `vorher`/`nachher` (Bild, Text, Zahl; falsch, dann richtig;
 Neuladen), Ideenkarten, `?werkzeug=frage`, Freigabe weich und mit `freigabe`, Prüfung,
 Selbst-Abhaken, `weiterVon`, Neuladen, kaputter oder fehlender Kurs, Kurs offline), Spiel mit `onkey`/`ontimer` (Tasten ohne Klick,
-Pause), Doku (alle Beispiele im Tool ausführen, Suche mit node über `befehle.js`, Sprung aus
+Pause), Doku (alle Beispiele aus Befehlen und Konzepten im Tool ausführen, Reiter, Kurs-Etiketten → Konzept, Suche mit node über `befehle.js`, Sprung aus
 Kurzhilfe und Fehlerhilfe, Esc vor Vollbild), `pruefung.js` und `kurs.js` direkt mit node, Handy-Breite (kein horizontales Scrollen), Hell/Dunkel, Design Blüte (auch bei dunklem System hell, Knopf weg im Vollbild), Einrückungslinien im Editor, Zoom beim Verlassen des
 Feldes, Koordinatensystem, Zeiger-Koordinaten (gezoomt mit `onscreenclick` vergleichen), Vollbild Programm/Feld
 (Desktop, iPad quer/hoch, Handy: Feld ganz sichtbar, kein Scrollen der Seite), Fehlermeldungen (`fehlerhilfe.js` direkt mit node prüfen), offline

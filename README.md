@@ -19,7 +19,7 @@ assets/turtle.css         Editor, Turtle-Feld, Ausgabe, Programmliste
 assets/app.js             Speichern, Teilen, Ablauf (Start/Pause/Weiter, Tempo)
 assets/beispiele.js       Startprogramm und Beispiele
 assets/fehlerhilfe.js     erklärt Python-Fehler auf Deutsch (ohne DOM, auch mit node testbar)
-assets/befehle.js         Kurzbeschreibung der Befehle für die Kurzhilfe (ohne DOM)
+assets/befehle.js         Kurzreferenz und Konzepte für Doku und Kurzhilfe, Suche (ohne DOM)
 assets/kurs.js            Kursadresse auflösen, kurs.json prüfen, Texte zerlegen (ohne DOM)
 assets/pruefung.js        Zeichnung mit dem Zielbild vergleichen, Zielbild-Werkzeug (ohne DOM)
 assets/kursmodus.js       Kursmodus: Reihen, Aufgaben, Fortschritt (nur mit ?kurs=…)
@@ -89,24 +89,32 @@ Tool gehen, dazu Python-Befehle und Schlüsselwörter wie `for` und `def`; ohne 
 
 ## Doku
 
-Knopf «Doku» beim Programm (frei und im Kurs gleich, unabhängig von der Aufgabe). Die Doku öffnet
-sich als Seitenleiste rechts über der Seite; der Editor bleibt bedienbar, nichts verschiebt sich.
-Esc oder «Schliessen» schliesst sie (im Vollbild zuerst die Doku, dann das Vollbild).
+Knopf «Doku» beim Programm (hervorgehoben, frei und im Kurs gleich). Die Doku öffnet sich als
+Seitenleiste rechts über der Seite; der Editor bleibt bedienbar, nichts verschiebt sich. Esc oder
+«Schliessen» schliesst sie (im Vollbild zuerst die Doku, dann das Vollbild). Zwei Bereiche:
 
-- **Anleitungen** für das, was man zeichnen will, z. B. Quadrat, Rechteck, Vieleck, Stern, Kreis um
-  einen Mittelpunkt, Bogen, Fläche füllen, Springen ohne Linie, Text, Spirale, Zufall, Tasten,
-  Animation; je ein Satz, ein kurzes Programm und die Befehle dazu.
-- **Befehle** nach Gruppen (Bewegen, Drehen, Stift, Farben … und Python: Grundbefehle, Zufall,
-  Listen, Schleifen und Bedingungen, eigene Befehle); je Aufruf, Erklärung, Beispiel, «Siehe auch».
-- **Suche** über Namen und deutsche Stichwörter («rechteck», «füllen», «dicker», «taste»), ohne
-  Rücksicht auf Gross/Klein und ä/ae, auch Wortteile («eck») und ein Tippfehler («foward»). Der
-  beste Treffer ist aufgeklappt. Ohne Suchwort: alles nach Gruppen, mit «Gruppe …» zum Springen.
-- Die Beispiele lassen sich bewusst nicht einfügen oder markieren: Sie sollen abgetippt werden.
-- Aus der Fehlerhilfe («Meinten Sie «forward»?») führt ein Knopf zum Eintrag.
+- **Befehle** (Kurzreferenz) in vier Ebenen: Turtle (Bewegen, Drehen, Stift, Farben, Kreise,
+  Position, Text) · Turtle erweitert (Aussehen und Tempo, Feld, Tasten/Klicks/Timer, mehrere
+  Turtles) · Python (Grundbefehle, Schleifen und Bedingungen, eigene Befehle, Listen) · Zufall.
+  Je Aufruf in Python-Schreibweise mit den echten Parameternamen; freiwillige Parameter grau mit
+  ihrem Vorgabewert, z. B. `circle(radius, extent=None, steps=None)`. Dazu ein Satz, ein kurzes
+  Beispiel (nur wo es ohne Tasten, Klicks oder Eingaben läuft), «Erklärt im Konzept …», «Siehe auch».
+- **Konzepte**: Erklärungen mit ausführlichem, kommentiertem Beispiel und «Stolpersteinen»:
+  Befehle und Koordinaten, Variablen, Schleifen, Verzweigungen, eigene Befehle, Modulo, Zufall,
+  Farben, Text und Ausgabe, Eingaben, Listen, mehrere Turtles, Tasten/Klicks/Timer, Animation.
+  «Befehle dazu» springt in die Kurzreferenz. Nach oinf.hexcode.ch (Nicolas Ruh).
+- **Suche** über beide Bereiche: Namen und deutsche Stichwörter («rechteck», «füllen», «taste»,
+  «zählvariable»), ohne Rücksicht auf Gross/Klein und ä/ae, auch Wortteile («eck») und ein
+  Tippfehler («foward»). Bei gleich guten Treffern steht das Konzept vorn; der beste ist aufgeklappt.
+  Ohne Suchwort: der gewählte Bereich, mit «Gruppe …» bzw. «Konzept …» zum Springen.
+- Beispiele lassen sich markieren und kopieren; eingefügt wird nichts automatisch.
+- Kurzhilfe und Fehlerhilfe («Meinten Sie «forward»?») springen zum Befehl.
+- Im Kurs öffnen der Knopf «Konzepte» und die Konzept-Etiketten der Aufgaben den Bereich «Konzepte».
 - Im Vollbild «Programm» ist die Doku etwas grösser (Beamer).
 
-Daten und Suche in `assets/befehle.js` (Zusatz je Befehl: `bsp`, `such`, `siehe`; Anleitungen in
-`ANLEITUNGEN`), die Oberfläche in `assets/doku.js`. Alle Beispiele müssen mit
+Daten und Suche in `assets/befehle.js` (`LISTE`: «# Ebene», Gruppe, Befehle mit `bsp`, `such`,
+`siehe`; `KONZEPTE_DATEN()`: `id`, `titel`, `kurz`, `befehle`, `such`, `text` im Kurstext-Format),
+die Oberfläche in `assets/doku.js`. Jeder Codeblock (Befehle und Konzepte) muss mit
 `from turtle import *` davor im Tool fehlerfrei laufen.
 
 ## Spiele (Tasten, Klicks, Timer)
@@ -192,7 +200,8 @@ Dazu kommen `&reihe=…&aufgabe=…`; die Adresszeile folgt der gewählten Aufga
   Pflichtaufgaben davor nicht erledigt sind («Empfohlen, wenn …»), und sind im Pfad blasser. Mit
   `freigabe` (Anteil, z. B. 0.7) bei der Reihe öffnen sie sich erst ab diesem Anteil; vorher lässt
   sich das Programm nur lesen.
-- **Konzepte** (Knopf oben): Erklärungen mit Beispielen, die zum Kurs gehören.
+- **Konzepte** (Knopf oben): öffnet den Bereich «Konzepte» der Doku (Konzepte des Tools, dazu
+  eigene des Kurses).
 - **Programm je Aufgabe:** Beim ersten Öffnen steht der Startcode da (oder bei `weiterVon` das
   eigene Programm der genannten Aufgabe). «Zurück zum Startcode» fragt zuerst. «Neu», «Beispiele»
   und «Meine Programme» sind im Kurs ausgeblendet; «Programm als Link kopieren» und
@@ -237,14 +246,14 @@ kein Ziel; sie werden selbst abgehakt.
   "titel": "Programmieren mit der Turtle",
   "untertitel": "…",
   "konzepte": [
-    { "id": "schleifen", "titel": "Schleifen", "text": "Mit `for` wiederholen …\n\n```\nfor i in range(4):\n    forward(100)\n```" }
+    { "id": "rosetten", "titel": "Rosetten", "text": "Eine Figur wiederholen und dazwischen drehen …\n\n```\nfor i in range(12):\n    circle(60)\n    left(30)\n```" }
   ],
   "reihen": [
     { "id": "wiederholen", "titel": "2 · Wiederholen", "untertitel": "…",
       "aufgaben": [
         { "id": "achteck", "titel": "Achteck", "abschnitt": "Entdecken",
           "text": "Zeichnen Sie ein Achteck mit Seitenlänge 50 …",
-          "konzepte": ["schleifen"],
+          "konzepte": ["schleifen", "rosetten"],
           "hinweise": ["Acht Ecken, zusammen eine ganze Drehung: 360 : 8."],
           "startcode": "from turtle import *\n\n",
           "ziel": { "elemente": [ { "art": "linienzug", "punkte": [[0, 0], [50, 0], [85.4, -35.4]] } ] } }
@@ -254,6 +263,10 @@ kein Ziel; sie werden selbst abgehakt.
 ```
 
 Kurs: `format` (1), `titel`, optional `untertitel`, `konzepte`, `reihen` (1–30).
+`konzepte` im Kurs sind nur für Ergänzungen nötig: Das Tool hat eigene (ids `befehle`, `variablen`,
+`schleifen`, `verzweigungen`, `funktionen`, `modulo`, `zufall`, `farben`, `text`, `eingaben`, `listen`,
+`objekte`, `ereignisse`, `animation`). Ein Kurs-Konzept mit derselben id wird übergangen (Warnung in
+der Konsole); eigene erscheinen in der Doku mit dem Vermerk «Konzept zum Kurs».
 Reihe: `id`, `titel`, optional `untertitel`, `kurz` (1–3 Zeichen im Kreis des Lernpfads; sonst
 die Zahl am Anfang des Titels oder sein erster Buchstabe), `weiterfuehrend: true` (gestrichelt,
 eigener Pfad), `freigabe` (0–1: Lernkontrollen erst ab diesem Anteil erledigter Aufgaben davor),
@@ -267,7 +280,7 @@ eigener Pfad), `freigabe` (0–1: Lernkontrollen erst ab diesem Anteil erledigte
 | `fragen` | nummerierte Fragen zum Code |
 | `hinweise` | Tipps, die nacheinander erscheinen |
 | `checkliste` | Punkte zum Selbst-Prüfen (Spiele, freie Aufgaben) |
-| `konzepte` | ids aus `konzepte`; erscheinen als Etiketten |
+| `konzepte` | ids von Konzepten des Tools (Doku) oder des Kurses; erscheinen als Etiketten |
 | `startcode` | Programm beim ersten Öffnen (sonst `from turtle import *`) |
 | `weiterVon` | id einer früheren Aufgabe: beim ersten Öffnen deren Programm übernehmen |
 | `art` | `ausprobieren` (erledigt nach dem ersten Start), `vorhersagen`, `nachbauen`, `ordnen`, `fehler`, `werkstatt`, `knobeln`; erscheint als Etikett |

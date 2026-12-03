@@ -6,6 +6,10 @@
   "use strict";
 
   var FORMAT = 1;
+  // Konzepte, die das Tool selbst hat (befehle.js); Aufgaben dürfen sie nennen
+  var BEFEHLE = global && global.TurtleBefehle ? global.TurtleBefehle
+    : (typeof require === "function" ? require("./befehle.js") : null);
+  var TOOL_KONZEPTE = BEFEHLE ? BEFEHLE.toolKonzepte : {};
   var TEIL = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
   var BESITZER = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
   var KENNUNG = /^[a-z0-9][a-z0-9_-]{0,39}$/;
@@ -224,7 +228,9 @@
         var id = kennungPruefen(k.id, wo);
         if (konzeptIds[id]) throw Fehler(wo, "die id «" + id + "» kommt doppelt vor.");
         konzeptIds[id] = true;
-        kurs.konzepte.push({ id: id, titel: text(k.titel, wo + ", titel", MAX.titel, true), text: text(k.text, wo + ", text", MAX.konzeptText, true) });
+        var kk = { id: id, titel: text(k.titel, wo + ", titel", MAX.titel, true), text: text(k.text, wo + ", text", MAX.konzeptText, true) };
+        if (TOOL_KONZEPTE[id]) warnungen.push(wo + ": Das Tool hat ein Konzept «" + id + "»; es gilt das Konzept des Tools.");
+        else kurs.konzepte.push(kk);
       });
     }
     if (!Array.isArray(d.reihen) || !d.reihen.length || d.reihen.length > MAX.reihen) throw Fehler("kurs.json", "«reihen» braucht 1 bis " + MAX.reihen + " Reihen.");
@@ -263,9 +269,9 @@
     kurs.reihen.forEach(function (r) {
       r.aufgaben.forEach(function (a) {
         (a.konzepte || []).forEach(function (k) {
-          if (!konzeptIds[k]) warnungen.push("Aufgabe «" + a.id + "»: Konzept «" + k + "» gibt es nicht.");
+          if (!konzeptIds[k] && !TOOL_KONZEPTE[k]) warnungen.push("Aufgabe «" + a.id + "»: Konzept «" + k + "» gibt es nicht.");
         });
-        if (a.konzepte) a.konzepte = a.konzepte.filter(function (k) { return konzeptIds[k]; });
+        if (a.konzepte) a.konzepte = a.konzepte.filter(function (k) { return konzeptIds[k] || TOOL_KONZEPTE[k]; });
       });
     });
     return { kurs: kurs, warnungen: warnungen, aufgaben: aufgabeIds };

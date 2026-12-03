@@ -156,7 +156,9 @@
     document.querySelector(".bk-kopf-seite .eyebrow").textContent = "Turtle · Kurs";
     document.querySelector(".bk-kopf-seite h1").textContent = kurs.titel;
     document.title = kurs.titel + " · Turtle";
-    $("knopfKonzepte").hidden = $("menueKonzepte").hidden = !kurs.konzepte.length;
+    // Konzepte stehen in der Doku (Tool); Kurs-Konzepte mit eigener id kommen dazu
+    if (window.TurtleBefehle) window.TurtleBefehle.kursKonzepte(kurs.konzepte);
+    if (window.TurtleDoku) window.TurtleDoku.neu();
     $("knopfTeilen").textContent = "Programm als Link kopieren";   // «Link zum Teilen kopieren» gilt der Aufgabe
     kurs.reihen.forEach(function (r) { r.aufgaben.forEach(function (a) { a.reiheObj = r; }); });
     bilderAblegen();
@@ -423,7 +425,8 @@
     if (a.kontrolle) box.append(el("span", "tu-etikett kontrolle", "Selbstkontrolle"));
     else if (a.art) box.append(el("span", "tu-etikett art", K.ARTEN[a.art]));
     (a.konzepte || []).forEach(function (id) {
-      var k = kurs.konzepte.filter(function (x) { return x.id === id; })[0];
+      var k = window.TurtleBefehle && window.TurtleBefehle.konzept[id];
+      if (!k) return;
       var b = el("button", "tu-etikett konzept", k.titel);
       b.type = "button";
       b.title = "Konzept «" + k.titel + "» nachlesen";
@@ -950,31 +953,8 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menue.hidden) { menueZu(); $("knopfMenue").focus(); } });
   $("menueKonzepte").addEventListener("click", function () { menueZu(); konzepteOeffnen(); });
 
-  /* ---------- Konzepte ----------------------------------------- */
+  /* ---------- Konzepte (in der Doku, doku.js) ---------------- */
 
-  function konzepteOeffnen(id) {
-    var wahl = $("konzeptWahl");
-    if (!wahl.childNodes.length) {
-      kurs.konzepte.forEach(function (k) {
-        var b = el("button", "bk-reihe", k.titel);
-        b.type = "button";
-        b.dataset.id = k.id;
-        b.addEventListener("click", function () { konzeptZeigen(k.id); });
-        wahl.append(b);
-      });
-    }
-    konzeptZeigen(id || kurs.konzepte[0].id);
-    var d = $("konzepteDialog");
-    if (!d.open) d.showModal();
-  }
-  function konzeptZeigen(id) {
-    var k = kurs.konzepte.filter(function (x) { return x.id === id; })[0];
-    Array.prototype.forEach.call($("konzeptWahl").children, function (b) { b.setAttribute("aria-pressed", b.dataset.id === id ? "true" : "false"); });
-    var box = $("konzeptText");
-    textZeigen(box, k.text);
-    box.prepend(el("h3", null, k.titel));
-    box.scrollTop = 0;
-  }
+  function konzepteOeffnen(id) { if (window.TurtleDoku) window.TurtleDoku.konzept(id); }
   $("knopfKonzepte").addEventListener("click", function () { konzepteOeffnen(); });
-  $("konzepteZu").addEventListener("click", function () { $("konzepteDialog").close(); });
 })();

@@ -23,7 +23,7 @@
     <p class="lead" id="lead">Schreiben Sie ein Python-Programm und lassen Sie die Turtle zeichnen. Läuft direkt im Browser, ohne Installation und ohne Anmeldung; Ihre Programme merkt sich nur dieser Browser.</p>
     <div class="tu-kursleiste" id="kursLeiste" hidden>
       <button type="button" class="bk-knopf" id="knopfUebersicht" aria-haspopup="dialog">Übersicht</button>
-      <button type="button" class="bk-knopf tu-lang" id="knopfKonzepte" aria-haspopup="dialog">Konzepte</button>
+      <button type="button" class="bk-knopf tu-lang" id="knopfKonzepte" aria-controls="doku" title="Konzepte in der Doku nachlesen">Konzepte</button>
       <button type="button" class="bk-knopf" id="knopfMenue" aria-haspopup="menu" aria-expanded="false" aria-label="Weitere Befehle">⋯</button>
       <div class="tu-menue" id="menue" role="menu" hidden>
         <button type="button" role="menuitem" id="menueKonzepte">Konzepte</button>
@@ -124,7 +124,7 @@
           <button type="button" class="bk-knopf" id="knopfStartcode" hidden>Zurück zum Startcode</button>
           <button type="button" class="bk-knopf" id="knopfNeu">Neu</button>
           <button type="button" class="bk-knopf" id="knopfProgramme">Meine Programme</button>
-          <button type="button" class="bk-knopf" id="knopfDoku" aria-controls="doku" aria-expanded="false" title="Befehle und Anleitungen nachschlagen">Doku</button>
+          <button type="button" class="bk-knopf tu-doku-knopf" id="knopfDoku" aria-controls="doku" aria-expanded="false" title="Befehle und Konzepte nachschlagen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5C2 2.7 2.7 2 3.5 2H7v12H3.5C2.7 14 2 13.3 2 12.5zM14 3.5c0-.8-.7-1.5-1.5-1.5H9v12h3.5c.8 0 1.5-.7 1.5-1.5z"/></svg>Doku</button>
         </span>
       </div>
 
@@ -214,8 +214,12 @@
     <h2 id="dokuTitel">Doku</h2>
     <button type="button" class="bk-knopf" id="dokuZu" title="Doku schliessen (Esc)">Schliessen</button>
   </div>
+  <div class="tu-doku-reiter" role="group" aria-label="Bereich der Doku">
+    <button type="button" class="bk-reihe" id="dokuReiterBefehle" aria-pressed="true" title="Kurzreferenz: Aufruf, Erklärung, Beispiel">Befehle</button>
+    <button type="button" class="bk-reihe" id="dokuReiterKonzepte" aria-pressed="false" title="Erklärungen mit Beispielen und Stolpersteinen">Konzepte</button>
+  </div>
   <div class="tu-doku-suchzeile">
-    <input type="search" class="tu-doku-suche" id="dokuSuche" placeholder="Suchen, z. B. Kreis" aria-label="In der Doku suchen" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <input type="search" class="tu-doku-suche" id="dokuSuche" placeholder="Suchen, z. B. Kreis, Schleife" aria-label="In Befehlen und Konzepten suchen" autocomplete="off" autocapitalize="off" spellcheck="false">
     <select class="tu-wahl" id="dokuGruppe" aria-label="Zu einer Gruppe springen"><option value="">Gruppe …</option></select>
   </div>
   <p class="tu-doku-info" id="dokuInfo" role="status" aria-live="polite"></p>
@@ -254,14 +258,6 @@
 
 <div class="bk-schild" id="schild" aria-hidden="true" hidden></div>
 
-<dialog class="bk-bild tu-dialog tu-konzepte" id="konzepteDialog" aria-labelledby="konzepteTitel">
-  <h2 id="konzepteTitel">Konzepte</h2>
-  <div class="tu-konzeptwahl" id="konzeptWahl" role="group" aria-label="Konzept wählen"></div>
-  <div class="tu-text tu-konzepttext" id="konzeptText"></div>
-  <div class="bk-bild-knoepfe">
-    <button type="button" class="bk-knopf" id="konzepteZu">Schliessen</button>
-  </div>
-</dialog>
 
 <script src="vendor/codemirror.js"></script>
 <script src="vendor/python.js"></script>

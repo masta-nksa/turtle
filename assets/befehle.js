@@ -248,6 +248,34 @@
     }
     return null;
   }
+  // Vorschläge beim Tippen: Der Cursor steht am Ende eines Worts (mindestens 2 Zeichen), dahinter
+  // nur noch Leerzeichen oder «)», «]», «,»; nicht in Text oder Kommentar. Kandidaten: Namen, die
+  // mit dem Wort beginnen, ab 4 Zeichen auch solche, in denen es vorkommt. Exakter Treffer zuerst,
+  // dann Wortanfang, dann «kommt vor», sonst Reihenfolge der Kurzreferenz (gängige zuerst).
+  // Ergebnis: null oder { wort, liste (höchstens VORSCHLAEGE), mehr, bester }.
+  var VORSCHLAEGE = 6;
+  function vorschlaege(zeile, ch) {
+    var code = ohneTexte(zeile);
+    var m = /[A-Za-z_][A-Za-z0-9_]*$/.exec(code.slice(0, ch));
+    // Getippt wird am Zeilenende oder vor «)», «]», «,» (z. B. in den Klammern eines Aufrufs)
+    if (!m || m[0].length < 2 || !/^\s*$|^[)\],]/.test(code.slice(ch))) return null;
+    var wort = m[0].toLowerCase(), treffer = [];
+    EINTRAEGE.forEach(function (e, i) {
+      if (e.art !== "befehl") return;
+      var rang = 9;
+      e.namen.forEach(function (n) {
+        n = n.toLowerCase();
+        if (n === wort) rang = Math.min(rang, 0);
+        else if (n.indexOf(wort) === 0) rang = Math.min(rang, 1);
+        else if (wort.length >= 4 && n.indexOf(wort) > 0) rang = Math.min(rang, 2);
+      });
+      if (rang < 9) treffer.push({ e: e, rang: rang, i: i });
+    });
+    if (!treffer.length) return null;
+    treffer.sort(function (a, b) { return a.rang - b.rang || a.i - b.i; });
+    var liste = treffer.slice(0, VORSCHLAEGE).map(function (t) { return t.e; });
+    return { wort: m[0], liste: liste, mehr: treffer.length - liste.length, bester: liste[0] };
+  }
   // Texte und Kommentare durch Leerzeichen ersetzen (Länge bleibt, damit ch passt)
   function ohneTexte(z) {
     var aus = "", in_ = null;
@@ -378,7 +406,7 @@
     ];
   }
 
-  var api = { liste: LISTE, nachName: NACH_NAME, beiCursor: beiCursor, eintraege: EINTRAEGE, gruppen: GRUPPEN,
+  var api = { liste: LISTE, nachName: NACH_NAME, beiCursor: beiCursor, vorschlaege: vorschlaege, eintraege: EINTRAEGE, gruppen: GRUPPEN,
     suche: suche, konzept: KONZEPT, konzepte: konzepte, toolKonzepte: TOOL_KONZEPTE, kursKonzepte: kursKonzepte };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else global.TurtleBefehle = api;

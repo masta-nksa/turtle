@@ -173,19 +173,47 @@
   // Die Zeile hat eine feste Höhe; ohne Treffer bleibt sie leer bzw. zeigt einen Hinweis.
   // Ein Klick auf den Befehl öffnet ihn in der Doku (doku.js).
   var kurzhilfeEl = $("kurzhilfe"), kurzhilfeAlt;
-  function kurzhilfe() {
-    var c = editor.getCursor(), e = window.TurtleBefehle ? window.TurtleBefehle.beiCursor(editor.getLine(c.line) || "", c.ch) : null;
-    if (e === kurzhilfeAlt) return;
-    kurzhilfeAlt = e;
-    kurzhilfeEl.textContent = "";
-    kurzhilfeEl.classList.toggle("leer", !e);
-    if (!e) { kurzhilfeEl.textContent = "Kurzhilfe: Setzen Sie den Cursor auf einen Befehl."; return; }
+  function dokuKnopf(e, text) {
     var code = document.createElement("code"), knopf = document.createElement("button");
-    code.textContent = e.aufruf;
-    knopf.type = "button"; knopf.className = "tu-dokulink"; knopf.title = "In der Doku zeigen";
+    code.textContent = text;
+    knopf.type = "button"; knopf.className = "tu-dokulink"; knopf.title = e.aufruf + " – in der Doku zeigen";
     knopf.append(code);
     knopf.addEventListener("click", function () { if (window.TurtleDoku) window.TurtleDoku.zeige(e.name); });
-    kurzhilfeEl.append(knopf, " " + e.text);
+    return knopf;
+  }
+  // Beim Tippen (Cursor am Wortende) mehrere passende Befehle: Zeile 1 die Namen, Zeile 2 die
+  // Erklärung des besten. Sonst wie bisher ein Befehl (Wort unter dem Cursor oder Aufruf in Klammern).
+  function kurzhilfe() {
+    var B = window.TurtleBefehle;
+    var c = editor.getCursor(), zeile = editor.getLine(c.line) || "";
+    var v = B ? B.vorschlaege(zeile, c.ch) : null;
+    var liste = v && v.liste.length > 1 ? v.liste : null;
+    var e = v ? v.bester : B ? B.beiCursor(zeile, c.ch) : null;
+    var schluessel = e ? (liste ? liste.map(function (x) { return x.id; }).join(",") + "+" + v.mehr : e.id) : "";
+    if (schluessel === kurzhilfeAlt) return;
+    kurzhilfeAlt = schluessel;
+    kurzhilfeEl.textContent = "";
+    kurzhilfeEl.classList.toggle("leer", !e);
+    kurzhilfeEl.classList.toggle("mehrere", !!liste);
+    if (!e) { kurzhilfeEl.textContent = "Kurzhilfe: Setzen Sie den Cursor auf einen Befehl."; kurzhilfeEl.title = ""; return; }
+    if (liste) {
+      var z1 = document.createElement("span"), z2 = document.createElement("span");
+      z1.className = "tu-kurzhilfe-zeile tu-vorschlaege";
+      z2.className = "tu-kurzhilfe-zeile";
+      z1.append("Passt: ");
+      liste.forEach(function (x, i) {
+        if (i) z1.append(" · ");
+        var k = dokuKnopf(x, x.name);
+        if (x === e) k.classList.add("bester");
+        z1.append(k);
+      });
+      if (v.mehr) z1.append(" +" + v.mehr);
+      z2.append(dokuKnopf(e, e.aufruf), " " + e.text);
+      kurzhilfeEl.append(z1, z2);
+      kurzhilfeEl.title = liste.map(function (x) { return x.name; }).join(", ");
+      return;
+    }
+    kurzhilfeEl.append(dokuKnopf(e, e.aufruf), " " + e.text);
     kurzhilfeEl.title = e.aufruf + " – " + e.text;
   }
   editor.on("cursorActivity", kurzhilfe);

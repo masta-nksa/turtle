@@ -467,6 +467,11 @@ body[data-vollbild] .tu-kurs{display:none}
 }
 .tu-kurzhilfe code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em;font-weight:600;color:var(--accent)}
 .tu-kurzhilfe.leer{opacity:.7}
+/* mehrere Vorschläge: zwei feste Zeilen (Namen, Erklärung des besten) */
+.tu-kurzhilfe.mehrere{display:block}
+.tu-kurzhilfe-zeile{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tu-vorschlaege code{font-weight:400;color:var(--ink)}
+.tu-vorschlaege .bester code{font-weight:600;color:var(--accent)}
 
 
 /* ---------- Laufende Zeile ---------- */

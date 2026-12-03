@@ -81,11 +81,16 @@ Knopf ausgeblendet. Löst man eine Kursaufgabe mit passender Zeichnung, steigen 
 
 ## Kurzhilfe
 
-Unter dem Editor steht in einer Zeile mit fester Höhe, was der Befehl unter dem Cursor macht,
-z. B. «`circle(radius, winkel, ecken)` Kreis mit der Mitte links der Turtle …». Sie erscheint auch,
-während man die Argumente in den Klammern tippt; Texte und Kommentare zählen nicht. Ein Klick auf
-den Befehl öffnet ihn in der Doku. Die Liste steht in `assets/befehle.js` (Turtle-Befehle, die im
-Tool gehen, dazu Python-Befehle und Schlüsselwörter wie `for` und `def`; ohne DOM, mit node testbar).
+Unter dem Editor steht in zwei Zeilen mit fester Höhe, was der Befehl unter dem Cursor macht,
+z. B. «`circle(radius, extent=None, steps=None)` Kreis mit der Mitte links der Turtle …». Sie
+erscheint auch, während man die Argumente in den Klammern tippt; Texte und Kommentare zählen nicht.
+
+Beim Tippen (Cursor am Ende eines Worts mit mindestens 2 Zeichen, dahinter nichts oder nur `)`,
+`]`, `,`) zeigt die erste Zeile alle passenden Befehle, z. B. bei `fo`: «Passt: forward · format ·
+for», bei `color` auch `pencolor`, `fillcolor`, `bgcolor` (Wortanfang; ab 4 Zeichen auch «kommt
+vor»; exakter Treffer zuerst, sonst gängige zuerst; höchstens 6, dann «+n»). Die zweite Zeile
+erklärt den besten Treffer. Ein Klick auf einen Befehl öffnet ihn in der Doku; eingefügt wird nichts.
+Die Daten stehen in `assets/befehle.js` (`beiCursor`, `vorschlaege`; ohne DOM, mit node testbar).
 
 ## Doku
 

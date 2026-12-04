@@ -54,6 +54,12 @@ vendor/                   Skulpt 1.2.0, CodeMirror 5.65.18, lz-string 1.5.0 (mit
   Rand wechselt es auf die andere Seite. Auf dem iPad erscheint es beim Antippen für 1,5 s.
   Umgerechnet wird mit der aktuellen Ansicht, die Werte stimmen also auch beim Herauszoomen
   (gleich wie `onscreenclick`).
+- **Arbeitsmodus**: Sobald man in den Editor klickt, verschwinden Titel und Einleitung oben; der
+  Editor füllt die Fensterhöhe, das Turtle-Feld wird so gross, dass «Start» und die Zustandszeile
+  darunter sichtbar bleiben. Zurück mit Esc (nach Dialog, Doku und Vollbild) oder dem Knopf
+  «Einleitung anzeigen». Start, Feld, Tempo usw. schalten nicht zurück, damit beim Ausführen nichts
+  springt. Nicht gespeichert: nach dem Neuladen erscheint die Einleitung wieder. Im Kurs ist der
+  Kopf ohnehin schmal, dort gibt es keinen Arbeitsmodus.
 - **Vollbild** (Knopf oben rechts in beiden Bereichen):
   - beim Programm: Der Editor füllt den Bildschirm, rechts bleiben Turtle-Feld, Start, Tempo und
     Ausgabe klein sichtbar (auf dem Handy darunter, ohne die Leisten «Neu …» und «Teilen …»);

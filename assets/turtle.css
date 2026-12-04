@@ -243,6 +243,24 @@ body[data-vollbild] .tu-kurs{display:none}
 .tu-tipptext + .tu-tipptext{border-top:1px dashed var(--line);padding-top:8px}
 
 
+/* ---------- Arbeitsmodus (Klick in den Editor; Esc oder Knopf zurück): schmaler Kopf ---------- */
+.tu-einleitung{display:none}
+body[data-arbeit] .bk{padding-top:12px}
+body[data-arbeit] .bk-kopf-seite{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 16px;padding-right:130px}
+body[data-arbeit] .bk-kopf-seite h1,body[data-arbeit] .bk-kopf-seite .lead,body[data-arbeit] .pixelrule{display:none}
+body[data-arbeit] .tu-einleitung{
+  display:inline-flex;align-items:center;min-height:32px;padding:2px 10px;cursor:pointer;
+  font:inherit;font-size:.8rem;color:var(--ink-soft);background:none;border:1px solid var(--line);border-radius:var(--radius);
+}
+.tu-einleitung:hover{border-color:var(--accent);color:var(--ink)}
+.tu-einleitung:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (min-width:720px){
+  body[data-arbeit] .tu-editor .CodeMirror{height:max(280px,calc(100vh - 300px));height:max(280px,calc(100dvh - 300px))}
+  /* Feld so gross, dass Start und Zustandszeile darunter noch sichtbar sind */
+  body[data-arbeit] .tu-buehne > *{width:min(100%,max(260px,calc(100vh - 350px)));width:min(100%,max(260px,calc(100dvh - 350px)));align-self:center}
+}
+@media (max-width:40rem){body[data-arbeit] .bk-kopf-seite{padding-right:0}}
+
 /* ---------- Kursmodus: schmaler Kopf ---------- */
 .im-kurs .bk-kopf-seite{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 16px}
 .im-kurs .bk-kopf-seite .eyebrow{flex:none}

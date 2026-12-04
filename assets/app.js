@@ -909,6 +909,30 @@
     if (e.key === "Escape" && vollbildModus && !istVollbild() && !document.querySelector("dialog[open]")) vollbildSetzen(null);
   });
 
+  /* ---------- Arbeitsmodus --------------------------------------- */
+
+  // Klick in den Editor blendet Titel und Einleitung aus, damit Editor und Feld ganz sichtbar sind.
+  // Zurück nur bewusst: Esc oder Knopf «Einleitung anzeigen». Start, Feld, Tempo usw. ändern
+  // nichts, damit beim Ausführen nichts springt. Im Kurs ist der Kopf ohnehin schmal.
+  function arbeitSetzen(an) {
+    if (KURS || vollbildModus || an === document.body.hasAttribute("data-arbeit")) return;
+    var box = editor.getWrapperElement(), vorher = box.getBoundingClientRect().top;
+    if (an) document.body.setAttribute("data-arbeit", ""); else document.body.removeAttribute("data-arbeit");
+    // Editor möglichst an derselben Stelle auf dem Bildschirm lassen (geht nur, wenn gescrollt ist)
+    window.scrollBy(0, box.getBoundingClientRect().top - vorher);
+    editor.refresh();
+  }
+  editor.on("focus", function () { arbeitSetzen(true); });
+  editor.on("mousedown", function () { arbeitSetzen(true); });
+  editor.on("touchstart", function () { arbeitSetzen(true); });
+  $("einleitungZeigen").addEventListener("click", function () { arbeitSetzen(false); });
+  // Esc: zuerst Dialog, Doku, Menü und Vollbild (die haben Vorrang), erst dann der Arbeitsmodus
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || !document.body.hasAttribute("data-arbeit")) return;
+    if (vollbildModus || istVollbild() || document.querySelector("dialog[open]") || !$("doku").hidden) return;
+    arbeitSetzen(false);
+  }, true);
+
   /* ---------- Start --------------------------------------------- */
 
   // Freies Programmieren: zuletzt offenes Programm aus «Meine Programme»

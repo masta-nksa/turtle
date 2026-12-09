@@ -1,7 +1,7 @@
 /* ============================================================
    designs.css – wählbare Designs wie in Kara (assets/designs.css)
-   Klassisch = ohne Attribut (basis.css, turtle.css). Blüte setzt nur Variablen
-   und ein paar Regeln unter html[data-design="bluete"]. Zuletzt laden, damit es
+   Klassisch = ohne Attribut (basis.css, turtle.css). Blüte und Winter setzen Variablen
+   und ein paar Regeln unter html[data-design="bluete"] bzw. "winter". Zuletzt laden, damit es
    die Hell/Dunkel-Variablen überstimmt. Gesetzt von design-start.js, umgeschaltet
    mit design.js.
    ============================================================ */
@@ -36,7 +36,62 @@ html[data-design="bluete"] h1{background:linear-gradient(90deg,#b8327a,#7d4cc9);
 html[data-design="bluete"] .eyebrow::before{content:"\273F  "}
 html[data-design="bluete"] .bk-knopf.primaer{background:linear-gradient(90deg,#b8327a,#7d4cc9);border-color:transparent;color:#fff;border-radius:999px}
 
-/* Aufsteigende Blumen bei einer gelösten Aufgabe */
+/* ---------- Winter (hell, Eisfarben; festlich) ---------- */
+html:root[data-design="winter"]{
+  --ground:#f1f7fc;--surface:#ffffff;--line:#c9dcec;--ink:#14283c;--ink-soft:#4a6277;
+  --accent:#1a68a0;--accent-soft:#e2f0fa;--ok:#1b7048;--ok-soft:#ddf3e7;--no:#b3261e;--no-soft:#fde7e4;
+  --radius:12px;
+  /* Editor (turtle.css): Tannengrün, Eisblau, Rot und Gold sparsam */
+  --tok-kw:#b3261e;--tok-str:#1b6a9c;--tok-num:#8a5a00;--tok-com:#52697d;--tok-def:#0f5f8f;--tok-builtin:#1a7048;
+  --sel:#d6eaf8;--fehlerzeile:rgba(179,38,30,.13);--aktivzeile:rgba(26,104,160,.12);
+  color-scheme:light;
+}
+html[data-design="winter"] body{
+  background-color:var(--ground);
+  background-image:linear-gradient(180deg,#dcecf8 0,rgba(241,247,252,0) 460px);background-repeat:no-repeat;
+  position:relative;
+}
+html[data-design="winter"] h1{
+  background:linear-gradient(100deg,#174f7a 0%,#174f7a 38%,#2a78b0 50%,#174f7a 62%,#174f7a 100%) 100% 0/260% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:eisschimmer 7s ease-in-out infinite;
+}
+@keyframes eisschimmer{0%,30%{background-position:100% 0}70%,100%{background-position:0 0}}
+html[data-design="winter"] .eyebrow::before{content:"\2744  ";color:#c8323c}
+html[data-design="winter"] .bk-knopf.primaer{background:linear-gradient(90deg,#1a68a0,#2a5fa8);border-color:transparent;color:#fff;border-radius:999px}
+
+/* Fallender Schnee: zwei feste Ebenen hinter dem Inhalt (nur transform) */
+html[data-design="winter"]::before,html[data-design="winter"]::after{
+  content:"";position:fixed;left:0;width:100%;z-index:-1;pointer-events:none;will-change:transform;
+}
+html[data-design="winter"]::before{top:-380px;height:calc(100% + 380px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380' viewBox='0 0 380 380'%3E%3Cdefs%3E%3Cg id='f' stroke='%238dbbe0' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M0 -9V9M-7.8 -4.5L7.8 4.5M-7.8 4.5L7.8 -4.5M-2 -7L0 -5L2 -7M-2 7L0 5L2 7'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23f' transform='translate(40 60) rotate(10) scale(1.1)'/%3E%3Cuse href='%23f' transform='translate(160 210) rotate(40) scale(0.7)'/%3E%3Cuse href='%23f' transform='translate(290 90) rotate(0) scale(1.4)'/%3E%3Cuse href='%23f' transform='translate(330 310) rotate(20) scale(0.8)'/%3E%3Cuse href='%23f' transform='translate(95 330) rotate(50) scale(1.0)'/%3E%3Ccircle cx='220' cy='30' r='3' fill='%23ffffff' stroke='%23b9d7ee' stroke-width='.8'/%3E%3Ccircle cx='120' cy='130' r='2.2' fill='%23ffffff' stroke='%23b9d7ee' stroke-width='.8'/%3E%3Ccircle cx='350' cy='200' r='2.6' fill='%23ffffff' stroke='%23b9d7ee' stroke-width='.8'/%3E%3Ccircle cx='20' cy='230' r='2' fill='%23ffffff' stroke='%23b9d7ee' stroke-width='.8'/%3E%3Ccircle cx='240' cy='350' r='3' fill='%23ffffff' stroke='%23b9d7ee' stroke-width='.8'/%3E%3C/svg%3E") 0 0/380px 380px repeat;animation:schneefall1 22s linear infinite;opacity:.8}
+html[data-design="winter"]::after{top:-520px;height:calc(100% + 520px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cdefs%3E%3Cg id='f' stroke='%23a3c8e8' stroke-width='1.5' stroke-linecap='round' fill='none'%3E%3Cpath d='M0 -9V9M-7.8 -4.5L7.8 4.5M-7.8 4.5L7.8 -4.5M-2 -7L0 -5L2 -7M-2 7L0 5L2 7'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23f' transform='translate(80 120) rotate(15) scale(0.8)'/%3E%3Cuse href='%23f' transform='translate(260 60) rotate(35) scale(1.0)'/%3E%3Cuse href='%23f' transform='translate(430 260) rotate(5) scale(0.7)'/%3E%3Cuse href='%23f' transform='translate(180 400) rotate(25) scale(1.2)'/%3E%3Cuse href='%23f' transform='translate(470 470) rotate(45) scale(0.6)'/%3E%3Ccircle cx='350' cy='100' r='2.4' fill='%23ffffff' stroke='%23b9d7ee' stroke-width='.8'/%3E%3Ccircle cx='30' cy='300' r='2.8' fill='%23ffffff' stroke='%23b9d7ee' stroke-width='.8'/%3E%3Ccircle cx='300' cy='200' r='2' fill='%23ffffff' stroke='%23b9d7ee' stroke-width='.8'/%3E%3Ccircle cx='120' cy='260' r='2' fill='%23ffffff' stroke='%23b9d7ee' stroke-width='.8'/%3E%3Ccircle cx='400' cy='380' r='3' fill='%23ffffff' stroke='%23b9d7ee' stroke-width='.8'/%3E%3Ccircle cx='220' cy='500' r='2.2' fill='%23ffffff' stroke='%23b9d7ee' stroke-width='.8'/%3E%3C/svg%3E") 0 0/520px 520px repeat;animation:schneefall2 34s linear infinite;opacity:.65}
+@keyframes schneefall1{to{transform:translate3d(0,380px,0)}}
+@keyframes schneefall2{to{transform:translate3d(0,520px,0)}}
+
+/* Girlande am Kopf der Seite (läuft mit, überdeckt nichts) */
+html[data-design="winter"] body::after{
+  content:"";position:absolute;top:0;left:0;right:0;height:34px;z-index:1;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='34' viewBox='0 0 120 34'%3E%3Cpath d='M0 3Q60 30 120 3' fill='none' stroke='%232f6b4f' stroke-width='2'/%3E%3Cpath d='M30 14.5 v3' stroke='%232f6b4f' stroke-width='1.5'/%3E%3Cellipse cx='30' cy='22.5' rx='4' ry='5.5' fill='%23d62839'/%3E%3Cellipse cx='28.8' cy='20.5' rx='1.2' ry='1.8' fill='%23fff' opacity='.7'/%3E%3Cpath d='M60 18 v3' stroke='%232f6b4f' stroke-width='1.5'/%3E%3Cellipse cx='60' cy='26' rx='4' ry='5.5' fill='%23f2b705'/%3E%3Cellipse cx='58.8' cy='24' rx='1.2' ry='1.8' fill='%23fff' opacity='.7'/%3E%3Cpath d='M90 14.5 v3' stroke='%232f6b4f' stroke-width='1.5'/%3E%3Cellipse cx='90' cy='22.5' rx='4' ry='5.5' fill='%233a8fd1'/%3E%3Cellipse cx='88.8' cy='20.5' rx='1.2' ry='1.8' fill='%23fff' opacity='.7'/%3E%3Cg fill='%232f6b4f'%3E%3Cpath d='M0 3 l-3 3 M120 3 l3 3'/%3E%3C/g%3E%3C/svg%3E") 0 0/120px 34px repeat-x;animation:girlande 3.2s ease-in-out infinite alternate;
+}
+@keyframes girlande{from{opacity:.8}to{opacity:1}}
+
+/* Im Vollbild zurücknehmen: Platz fürs Feld */
+html[data-design="winter"] body[data-vollbild]::after{display:none}
+html[data-design="winter"]:has(body[data-vollbild])::before,html[data-design="winter"]:has(body[data-vollbild])::after{display:none}
+
+@media (max-width:40rem){html[data-design="winter"] body::after{height:26px;background-size:90px 26px}}
+@media (prefers-reduced-motion:reduce){
+  html[data-design="winter"]::before,html[data-design="winter"]::after,html[data-design="winter"] body::after,html[data-design="winter"] h1{animation:none}
+  html[data-design="winter"]::before,html[data-design="winter"]::after{will-change:auto;opacity:.5}
+}
+@media print{
+  html[data-design="winter"]::before,html[data-design="winter"]::after,html[data-design="winter"] body::after{display:none!important}
+  html[data-design="winter"] h1{background:none;color:#000;animation:none}
+}
+
+/* Aufsteigende Blumen (Blüte) bzw. fallende Flocken (Winter) bei einer gelösten Aufgabe */
+.design-aufstieg.faellt{bottom:auto;top:-10vh;animation-name:fallen}
+@keyframes fallen{from{transform:translateY(0) rotate(-12deg);opacity:1}to{transform:translateY(118vh) rotate(25deg);opacity:0}}
 .design-aufstieg{position:fixed;bottom:-10vh;z-index:9000;pointer-events:none;font-size:2.2rem;animation:aufsteigen 3s ease-out both}
 @keyframes aufsteigen{from{transform:translateY(0) rotate(-8deg);opacity:1}to{transform:translateY(-115vh) rotate(14deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.design-aufstieg{animation-duration:.01s}}

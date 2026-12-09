@@ -23,7 +23,7 @@ assets/befehle.js         Kurzreferenz und Konzepte für Doku und Kurzhilfe, Suc
 assets/kurs.js            Kursadresse auflösen, kurs.json prüfen, Texte zerlegen (ohne DOM)
 assets/pruefung.js        Zeichnung mit dem Zielbild vergleichen, Zielbild-Werkzeug (ohne DOM)
 assets/kursmodus.js       Kursmodus: Reihen, Aufgaben, Fortschritt (nur mit ?kurs=…)
-assets/design*.js/.css    Designs Klassisch und Blüte mit Umschalter (wie in Kara)
+assets/design*.js/.css    Designs Klassisch, Blüte und Winter mit Umschalter (wie in Kara)
 laufzeit/skulpt.html      führt das Programm aus (Sandbox-iframe)
 sw.js                     Service Worker für den Offline-Betrieb
 vendor/                   Skulpt 1.2.0, CodeMirror 5.65.18, lz-string 1.5.0 (mit Lizenzen)
@@ -70,14 +70,23 @@ vendor/                   Skulpt 1.2.0, CodeMirror 5.65.18, lz-string 1.5.0 (mit
 ## Designs
 
 Wie in Kara wechselt ein Knopf oben rechts (am Handy unten rechts; im Kurs als letzter Knopf in der
-Leiste mit «Übersicht» und «Konzepte») zwischen **Klassisch** und
-**Blüte** (pastell, immer hell, auch der Editor). Die Wahl steht in `turtle.design.v1`; ohne Wahl
-gilt Klassisch. `assets/design-start.js` setzt das Design schon im `<head>` (kein Aufblitzen),
-`assets/design.js` baut den Knopf, `assets/designs.css` enthält den Block `html[data-design="bluete"]`
-(überschreibt die Variablen aus `basis.css` und `turtle.css`, zuletzt geladen). Im Vollbild ist der
-Knopf ausgeblendet. Löst man eine Kursaufgabe mit passender Zeichnung, steigen in Blüte Blumen auf
-(`TurtleDesign.erfolg()`, nicht bei «Bewegung reduzieren»). Ein weiteres Design: Block in
-`designs.css`, Eintrag in `DESIGNS` (`design.js`) und in `design-start.js` freigeben.
+Leiste mit «Übersicht» und «Konzepte») der Reihe nach zwischen **Klassisch**, **Blüte** (pastell,
+immer hell, auch der Editor) und **Winter** (❄, Eisfarben, immer hell, auch der Editor). Die Wahl
+steht in `turtle.design.v1` und gilt immer, auch für «Klassisch». **Ohne gespeicherte Wahl** gilt
+vom 1. Dezember bis 6. Januar «Winter», sonst «Klassisch» (Datum des Geräts, kein Server; gleiche
+Regel in `design-start.js` und `design.js`). `assets/design-start.js` setzt das Design schon im
+`<head>` (kein Aufblitzen), `assets/design.js` baut den Knopf, `assets/designs.css` enthält die Blöcke
+`html[data-design="bluete"]` und `html[data-design="winter"]` (überschreiben die Variablen aus
+`basis.css` und `turtle.css`, zuletzt geladen). Im Vollbild ist der Knopf ausgeblendet.
+
+Winter dekoriert nur mit CSS und SVG (Data-URIs in `designs.css`, keine Fremddateien): zwei Ebenen
+fallender Schnee fest hinter dem Inhalt (`html::before/::after`, nur `transform`), eine Lichterkette
+am Seitenkopf (`body::after`, läuft mit), Eisschimmer im Titel, ❄ vor der Kopfzeile. Die
+Zeichenfläche bleibt weiss. Bei «Bewegung reduzieren» stehen die Flocken still, im Vollbild und im
+Druck entfällt die Dekoration. Löst man eine Kursaufgabe mit passender Zeichnung, steigen in Blüte
+Blumen auf, in Winter fallen ❄ ⛄ 🎄 ✨ (`TurtleDesign.erfolg()`, nicht bei «Bewegung reduzieren»).
+Ein weiteres Design: Block in `designs.css`, Eintrag in `DESIGNS` (`design.js`) und in
+`design-start.js` freigeben.
 
 ## Kurzhilfe
 

@@ -1,8 +1,8 @@
 /* ============================================================
-   design.js – Design-Umschalter wie in Kara: Klassisch · Blüte (siehe designs.css).
+   design.js – Design-Umschalter wie in Kara: Klassisch · Blüte · Winter (siehe designs.css).
    Die Wahl steht in localStorage «turtle.design.v1»; design-start.js setzt sie schon
    im <head>. Bei einer gelösten Kursaufgabe ruft der Kursmodus window.TurtleDesign.erfolg()
-   auf: In Blüte steigen dann Blumen auf (wie in Kara).
+   auf: In Blüte steigen dann Blumen auf (wie in Kara), in Winter fallen Flocken.
    ============================================================ */
 (function () {
   "use strict";
@@ -10,16 +10,28 @@
   var SCHLUESSEL = "turtle.design.v1";
   var DESIGNS = [
     { id: "klassisch", name: "Klassisch", icon: "▦" },
-    { id: "bluete", name: "Blüte", icon: "✿" }
+    { id: "bluete", name: "Blüte", icon: "✿" },
+    { id: "winter", name: "Winter", icon: "❄" }
   ];
   var root = document.documentElement;
   var KEINE_BEWEGUNG = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  function ids() { return DESIGNS.map(function (d) { return d.id; }); }
+  // Ohne gespeicherte Wahl: 1. Dezember bis 6. Januar «winter», sonst «klassisch» (wie design-start.js)
+  function automatisch(datum) {
+    var d = datum || new Date(), m = d.getMonth();
+    return (m === 11 || (m === 0 && d.getDate() <= 6)) ? "winter" : "klassisch";
+  }
+  function gewaehlt() {
+    var id = null;
+    try { id = localStorage.getItem(SCHLUESSEL); } catch (e) { /* gesperrt */ }
+    return ids().indexOf(id) >= 0 ? id : null;
+  }
   function aktuell() { return root.getAttribute("data-design") || "klassisch"; }
   function speichern(id) { try { localStorage.setItem(SCHLUESSEL, id); } catch (e) { /* gesperrt */ } }
 
   function anwenden(id) {
-    if (DESIGNS.map(function (d) { return d.id; }).indexOf(id) < 0) id = "klassisch";
+    if (ids().indexOf(id) < 0) id = "klassisch";
     if (id === "klassisch") root.removeAttribute("data-design"); else root.setAttribute("data-design", id);
     beschriften();
   }
@@ -28,7 +40,7 @@
   var knopf = document.createElement("button");
   knopf.type = "button"; knopf.className = "design-knopf";
   function beschriften() {
-    var i = Math.max(0, DESIGNS.map(function (d) { return d.id; }).indexOf(aktuell()));
+    var i = Math.max(0, ids().indexOf(aktuell()));
     var n = DESIGNS[(i + 1) % DESIGNS.length];
     knopf.textContent = DESIGNS[i].icon + " " + DESIGNS[i].name;
     knopf.dataset.ziel = n.id;
@@ -37,7 +49,7 @@
   }
   knopf.addEventListener("click", function () { var z = knopf.dataset.ziel; speichern(z); anwenden(z); });
   document.body.appendChild(knopf);
-  beschriften();
+  anwenden(gewaehlt() || automatisch());
 
   // Im Kurs stehen oben rechts schon Knöpfe (Übersicht, Konzepte, ⋯): dort reiht sich der Knopf ein,
   // statt darüber zu schweben. Der Kursmodus setzt «im-kurs» erst nach dem Laden des Kurses.
@@ -54,16 +66,19 @@
   platzieren();
   window.addEventListener("storage", function (ev) { if (ev.key === SCHLUESSEL && ev.newValue) anwenden(ev.newValue); });
 
-  /* ---------- Aufsteigende Blumen bei Erfolg ---------- */
-  var FIGUREN = { bluete: ["🌸", "🌷", "💖", "✨", "🦋"] };
+  /* ---------- Aufsteigende Blumen (Blüte) bzw. fallende Flocken (Winter) bei Erfolg ---------- */
+  var FIGUREN = {
+    bluete: { zeichen: ["🌸", "🌷", "💖", "✨", "🦋"], faellt: false },
+    winter: { zeichen: ["❄", "⛄", "🎄", "✨", "❄️"], faellt: true }
+  };
   function erfolg() {
     var set = FIGUREN[aktuell()];
     if (!set || KEINE_BEWEGUNG) return;
     for (var i = 0; i < 14; i++) (function (i) {
       setTimeout(function () {
         var e = document.createElement("span");
-        e.className = "design-aufstieg"; e.setAttribute("aria-hidden", "true");
-        e.textContent = set[Math.floor(Math.random() * set.length)];
+        e.className = "design-aufstieg" + (set.faellt ? " faellt" : ""); e.setAttribute("aria-hidden", "true");
+        e.textContent = set.zeichen[Math.floor(Math.random() * set.zeichen.length)];
         e.style.left = (4 + Math.random() * 90) + "vw";
         e.style.fontSize = (1.6 + Math.random() * 1.8) + "rem";
         document.body.appendChild(e);
@@ -72,5 +87,5 @@
     })(i);
   }
 
-  window.TurtleDesign = { erfolg: erfolg, aktuell: aktuell };
+  window.TurtleDesign = { erfolg: erfolg, aktuell: aktuell, automatisch: automatisch };
 })();

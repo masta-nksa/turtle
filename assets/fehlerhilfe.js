@@ -334,6 +334,94 @@
   };
   MEHR.IndentationError = MEHR.SyntaxError; MEHR.TabError = MEHR.SyntaxError; MEHR.ModuleNotFoundError = MEHR.ImportError;
 
+  /* ---------- Arena «Kampfschneemann» -------------------------- */
+  // Dort meint «from turtle import *» die Kampfbefehle (laufzeit/arena.html); analysiere({modus: "arena"}).
+
+  var ARENA_NAMEN = ["forward", "fd", "backward", "back", "bk", "left", "lt", "right", "rt", "setheading", "seth", "wait",
+    "throw_snowball", "duck", "enemy_distance", "enemy_angle", "enemy_pos", "at_edge", "life", "energy", "enemy_life",
+    "heading", "xcor", "ycor", "position", "pos", "distance", "towards"];
+  var ARENA_BEFEHLE = ARENA_NAMEN.filter(function (n) { return ["fd", "back", "bk", "lt", "rt", "seth", "pos"].indexOf(n) < 0; });
+  var ARENA_ZEICHNEN = ["circle", "dot", "stamp", "color", "pencolor", "fillcolor", "begin_fill", "end_fill", "pensize", "width", "penup", "pu", "up",
+    "pendown", "pd", "down", "write", "bgcolor", "speed", "reset", "clear", "home", "goto", "setpos", "setposition", "setx", "sety", "showturtle", "hideturtle", "st", "ht", "shape"];
+  var ARENA_ALT = { throw: "throw_snowball", wirf: "throw_snowball", werfen: "throw_snowball", vor: "forward", drehe_links: "left", drehe_rechts: "right" };
+
+  function arenaImport(zeilen) { return zeilen.some(function (z) { return /^\s*(from\s+(turtle|kampf)\s+import\s+\*|import\s+(turtle|kampf)\b)/.test(z); }); }
+
+  function arenaFehler(art, n, zeilen, nr) {
+    var m, r;
+    if (art === "NameError") {
+      m = n.match(/name '(.+?)' is not defined/);
+      var name = m ? m[1] : "?", importiert = arenaImport(zeilen), namen = definierteNamen(zeilen);
+      if (ARENA_ALT[name] && !namen[name]) {
+        var neu = ARENA_ALT[name];
+        return { was: "Python kennt den Namen «" + name + "» nicht.", tipp: "Der Befehl heisst «" + neu + "».", beispiel: { falsch: name + "(…)", richtig: neu + "(…)" } };
+      }
+      if (ARENA_NAMEN.indexOf(name) >= 0 && !importiert) {
+        return { was: "Python kennt den Namen «" + name + "» nicht.", tipp: "Am Anfang des Programms fehlt «from turtle import *».",
+          beispiel: { falsch: name + "(…)", richtig: "from turtle import *\n\n" + name + "(…)" } };
+      }
+      if (name === "Turtle" || name === "Screen" || name === "turtle") {
+        return { was: "In der Arena gibt es keine eigene Turtle.", tipp: "Der Schneemann ist die Turtle: Schreiben Sie die Befehle direkt, zum Beispiel «forward(50)».",
+          beispiel: { falsch: "t = turtle.Turtle()\nt.forward(50)", richtig: "from turtle import *\n\nforward(50)" } };
+      }
+      if (ARENA_ZEICHNEN.indexOf(name) >= 0 && !namen[name]) {
+        return { was: "«" + name + "» gibt es in der Arena nicht.", tipp: "Hier wird nicht gezeichnet, sondern gekämpft. Mit «forward», «backward», «left» und «right» bewegen Sie den Schneemann; zielen können Sie mit «towards».", beispiel: null };
+      }
+      var v = aehnlich(name, ARENA_BEFEHLE.concat(Object.keys(namen), EINGEBAUT));
+      if (v && ARENA_BEFEHLE.indexOf(v) >= 0)
+        return { was: "Python kennt den Namen «" + name + "» nicht.",
+          tipp: v.toLowerCase() === name.toLowerCase() ? "Befehle schreibt man klein: «" + v + "»." : "Meinten Sie «" + v + "»?",
+          beispiel: { falsch: name + "(…)", richtig: v + "(…)" } };
+      return null;
+    }
+    if (art === "AttributeError" && (m = n.match(/module '?\w+'? has no attribute '(\w+)'/))) {
+      var a = m[1];
+      if (a === "Turtle" || a === "Screen") return { was: "In der Arena gibt es keine eigene Turtle.", tipp: "Schreiben Sie die Befehle direkt: «forward(50)».", beispiel: { falsch: "t = turtle.Turtle()", richtig: "from turtle import *" } };
+      if (ARENA_ZEICHNEN.indexOf(a) >= 0) return { was: "«" + a + "» gibt es in der Arena nicht.", tipp: "Hier wird nicht gezeichnet, sondern gekämpft.", beispiel: null };
+      var vv = aehnlich(a, ARENA_BEFEHLE);
+      return { was: "Den Befehl «" + a + "» gibt es in der Arena nicht.", tipp: vv ? "Meinten Sie «" + vv + "»?" : null, beispiel: null };
+    }
+    if (art === "RuntimeError" && (m = n.match(/«(\w+)» gibt es erst ab Level (\d+)/))) {
+      return { was: "«" + m[1] + "» gibt es erst ab Level " + m[2] + ".",
+        tipp: "Besiegen Sie zuerst den Gegner in Level " + (m[2] - 1) + ". Im Duell sind alle Befehle frei.", beispiel: null };
+    }
+    if (art === "TypeError") {
+      if ((m = n.match(/(\w+)\(\) takes (?:exactly |between )?(\d+)(?: and (\d+))? arguments? \((\d+) given\)/))) {
+        var f = m[1], soll = Number(m[2]), gab = Number(m[4]);
+        if (soll === 0) return { was: "«" + f + "» braucht keine Zahl in den Klammern.", tipp: "Schreiben Sie «" + f + "()» mit leeren Klammern.", beispiel: { falsch: f + "(5)", richtig: f + "()" } };
+        if (gab === 0) return { was: "«" + f + "» braucht eine Zahl in den Klammern.", tipp: "Wie weit oder wie viel? Zum Beispiel «" + f + "(50)».", beispiel: { falsch: f + "()", richtig: f + "(50)" } };
+        return { was: "«" + f + "» bekommt zu viele Werte.", tipp: "Es genügt " + (soll === 1 ? "eine Zahl" : soll + " Zahlen") + " in den Klammern.", beispiel: null };
+      }
+      if ((m = n.match(/(\w+)\(\) needs numbers/)))
+        return { was: "«" + m[1] + "» braucht eine Zahl, keinen Text.", tipp: "Zahlen schreibt man ohne Anführungszeichen: «" + m[1] + "(50)».", beispiel: { falsch: m[1] + "(\"50\")", richtig: m[1] + "(50)" } };
+    }
+    r = null;
+    return r;
+  }
+
+  // Stille Fehler vor dem Start (nur Hinweise, kein Sperren): [{zeile, text}]
+  function pruefeArena(code) {
+    var zeilen = String(code || "").split("\n"), hinweise = [];
+    if (!arenaImport(zeilen)) hinweise.push({ zeile: 1, text: "Am Anfang fehlt «from turtle import *»." });
+    zeilen.forEach(function (z, i) {
+      var t = z.replace(/#.*$/, "").trim(), m = /^([A-Za-z_]\w*)$/.exec(t);
+      if (m && (ARENA_BEFEHLE.concat(Object.keys(ARENA_ALT)).indexOf(m[1]) >= 0))
+        hinweise.push({ zeile: i + 1, text: "«" + m[1] + "» ohne Klammern tut nichts. Schreiben Sie «" + m[1] + "(…)»." });
+    });
+    // while True ohne Kampfbefehl im eingerückten Rumpf
+    for (var i = 0; i < zeilen.length; i++) {
+      if (!/^\s*while\s+(True|1)\s*:\s*(#.*)?$/.test(zeilen[i])) continue;
+      var ein = einzug(zeilen[i]), haben = false, j;
+      for (j = i + 1; j < zeilen.length; j++) {
+        if (!zeilen[j].trim() || /^\s*#/.test(zeilen[j])) continue;
+        if (einzug(zeilen[j]) <= ein) break;
+        if (/\b(forward|fd|backward|back|bk|left|lt|right|rt|setheading|seth|wait|throw_snowball|duck|vor|drehe_links|drehe_rechts|warte|wirf|ducke)\s*\(/.test(zeilen[j])) haben = true;
+      }
+      if (!haben) hinweise.push({ zeile: i + 1, text: "Diese Schleife enthält keinen Befehl, der Zeit braucht (zum Beispiel «wait(1)»). Der Schneemann würde nur dastehen." });
+    }
+    return hinweise;
+  }
+
   /* ---------- Einstieg ------------------------------------------ */
 
   function analysiere(f) {
@@ -355,7 +443,7 @@
           beispiel: null };
       }
     } else {
-      r = laufzeitFehler(art, n, zeilen, nr || 1);
+      r = (f.modus === "arena" && arenaFehler(art, n, zeilen, nr || 1)) || laufzeitFehler(art, n, zeilen, nr || 1);
     }
 
     // Syntaxfehler: Das Programm lief gar nicht, darum ohne Aufrufverlauf
@@ -374,7 +462,7 @@
     return r;
   }
 
-  var api = { analysiere: analysiere, pruefeSyntax: pruefeSyntax, aehnlich: aehnlich };
+  var api = { analysiere: analysiere, pruefeSyntax: pruefeSyntax, aehnlich: aehnlich, pruefeArena: pruefeArena };
   if (typeof module === "object" && module.exports) module.exports = api;
   else wurzel.TurtleFehlerhilfe = api;
 })(this);

@@ -30,28 +30,14 @@
 
   /* ---------- Startcode ---------- */
   var START = {
-    l1: "from kampf import *\n\n# Ziel: Schubsen Sie den Gegner aus dem Ring.\n# Sie stehen links, der Gegner steht rechts.\nvor(100)\nvor(100)\n",
-    l2: "from kampf import *\n\n# Der Gegner steht rechts von Ihnen.\nwirf()\n",
-    l3: "from kampf import *\n\n# Der Gegner läuft im Kreis. Wiederholen Sie Befehle:\nfor i in range(10):\n    wirf()\n",
-    l4: "from kampf import *\n\n# Der Gegner weicht aus. Fragen Sie ab, wohin Sie schauen müssen.\nwhile True:\n    warte(5)\n",
-    l5: "from kampf import *\n\n# Der Gegner wirft zurück. Achten Sie auf Ihre Energie.\nwhile True:\n    warte(5)\n",
-    l6: "from kampf import *\n\n# Besiegen Sie den Meister.\nwhile True:\n    warte(5)\n",
-    duell: "from kampf import *\n\n# Ihr Schneemann für das Duell. Alle Befehle sind frei.\nwhile True:\n    w = winkel_zum_gegner()\n    if w > 8:\n        drehe_links(w)\n    elif w < -8:\n        drehe_rechts(-w)\n    else:\n        wirf()\n"
+    l1: "from turtle import *\n\n# Ziel: Schubsen Sie den Gegner aus dem Ring.\n# Sie stehen links, der Gegner steht rechts.\nforward(100)\nforward(100)\n",
+    l2: "from turtle import *\n\n# Der Gegner steht rechts von Ihnen.\nthrow_snowball()\n",
+    l3: "from turtle import *\n\n# Der Gegner läuft im Kreis. Wiederholen Sie Befehle:\nfor i in range(10):\n    throw_snowball()\n",
+    l4: "from turtle import *\n\n# Der Gegner weicht aus. Fragen Sie ab, wohin Sie schauen müssen.\nwhile True:\n    wait(5)\n",
+    l5: "from turtle import *\n\n# Der Gegner wirft zurück. Achten Sie auf Ihre Energie.\nwhile True:\n    wait(5)\n",
+    l6: "from turtle import *\n\n# Besiegen Sie den Meister.\nwhile True:\n    wait(5)\n",
+    duell: "from turtle import *\n\n# Ihr Schneemann für das Duell. Alle Befehle sind frei.\nwhile True:\n    w = enemy_angle()\n    if w > 8:\n        left(w)\n    elif w < -8:\n        right(-w)\n    else:\n        throw_snowball()\n"
   };
-  var BEFEHLSTEXT = [
-    ["vor(n)", "n Schritte vorwärts (negativ: rückwärts); 4 Schritte pro Tick"],
-    ["drehe_links(w)", "um w Grad nach links drehen; 6 Grad pro Tick"],
-    ["drehe_rechts(w)", "um w Grad nach rechts drehen"],
-    ["warte(n)", "n Ticks nichts tun"],
-    ["wirf()", "Schneeball werfen (8 Ticks, kostet 20 Energie)"],
-    ["abstand()", "Abstand zum Gegner"],
-    ["winkel_zum_gegner()", "Winkel zum Gegner in Grad: positiv = links, negativ = rechts"],
-    ["am_rand()", "True, wenn Sie nahe am Rand stehen"],
-    ["ducke()", "10 Ticks ducken: Schneebälle treffen nicht"],
-    ["leben()", "Ihre Lebenspunkte (0 bis 100)"],
-    ["energie()", "Ihre Energie (0 bis 100)"],
-    ["gegner_leben()", "Lebenspunkte des Gegners"]
-  ];
 
   /* ---------- Editor ---------- */
   var editor = CodeMirror.fromTextArea($("code"), {
@@ -91,24 +77,6 @@
     box.appendChild(d);
   }
 
-  function befehleZeigen() {
-    var nr = levelNr(), box = $("befehle"); box.textContent = "";
-    var t = document.createElement("table");
-    BEFEHLSTEXT.forEach(function (z) {
-      var name = z[0].split("(")[0], tr = document.createElement("tr");
-      var frei = nr === null || K.BEFEHLE[name] <= nr;
-      if (!frei) tr.className = "gesperrt";
-      var a = document.createElement("td"), b = document.createElement("td"), c = document.createElement("code");
-      c.textContent = z[0]; a.appendChild(c);
-      b.textContent = frei ? z[1] : "ab Level " + K.BEFEHLE[name];
-      tr.appendChild(a); tr.appendChild(b); t.appendChild(tr);
-    });
-    box.appendChild(t);
-    var p = document.createElement("p");
-    p.textContent = "Jeder Befehl dauert eine feste Zahl Ticks, auch jede Abfrage kostet einen Tick. Wer den Gegner schubst, verletzt ihn; am Rand verliert man Leben. Beginnen Sie das Programm mit «from kampf import *».";
-    box.appendChild(p);
-  }
-
   function gegnerText() {
     var g = daten.gegner;
     $("gegnerText").textContent = g
@@ -134,10 +102,51 @@
     $("duellBox").hidden = !istDuell();
     $("meinName").value = daten.name;
     $("knopfStart").textContent = "Kampf starten";
-    gegnerText(); levelKnoepfe(); befehleZeigen(); meldung("", ""); zustandText("");
+    gegnerText(); levelKnoepfe(); meldung("", ""); zustandText("");
     ausgabe.textContent = "";
     zeichnen(null);
   }
+
+  /* ---------- Kurzhilfe unter dem Editor (wie in der Turtle, Daten aus arenabefehle.js) ---------- */
+  var kurzhilfeEl = $("kurzhilfe"), kurzhilfeAlt;
+  function dokuKnopf(e, text) {
+    var code = document.createElement("code"), knopf = document.createElement("button");
+    code.textContent = text;
+    knopf.type = "button"; knopf.className = "tu-dokulink"; knopf.title = e.aufruf + " – in der Doku zeigen";
+    knopf.append(code);
+    knopf.addEventListener("click", function () { if (window.TurtleDoku) window.TurtleDoku.zeige(e.name); });
+    return knopf;
+  }
+  function kurzhilfe() {
+    var B = window.TurtleBefehle, c = editor.getCursor(), zeile = editor.getLine(c.line) || "";
+    var v = B ? B.vorschlaege(zeile, c.ch) : null, liste = v && v.liste.length > 1 ? v.liste : null;
+    var e = v ? v.bester : B ? B.beiCursor(zeile, c.ch) : null;
+    var schluessel = e ? (liste ? liste.map(function (x) { return x.id; }).join(",") + "+" + v.mehr : e.id) : "";
+    if (schluessel === kurzhilfeAlt) return;
+    kurzhilfeAlt = schluessel;
+    kurzhilfeEl.textContent = "";
+    kurzhilfeEl.classList.toggle("leer", !e);
+    kurzhilfeEl.classList.toggle("mehrere", !!liste);
+    if (!e) { kurzhilfeEl.textContent = "Kurzhilfe: Setzen Sie den Cursor auf einen Befehl."; kurzhilfeEl.title = ""; return; }
+    if (liste) {
+      var z1 = document.createElement("span"), z2 = document.createElement("span");
+      z1.className = "tu-kurzhilfe-zeile tu-vorschlaege"; z2.className = "tu-kurzhilfe-zeile";
+      z1.append("Passt: ");
+      liste.forEach(function (x, i) {
+        if (i) z1.append(" · ");
+        var k = dokuKnopf(x, x.name); if (x === e) k.classList.add("bester"); z1.append(k);
+      });
+      if (v.mehr) z1.append(" +" + v.mehr);
+      z2.append(dokuKnopf(e, e.aufruf), " " + e.text);
+      kurzhilfeEl.append(z1, z2);
+      kurzhilfeEl.title = liste.map(function (x) { return x.name; }).join(", ");
+      return;
+    }
+    kurzhilfeEl.append(dokuKnopf(e, e.aufruf), " " + e.text);
+    kurzhilfeEl.title = e.aufruf + " – " + e.text;
+  }
+  editor.on("cursorActivity", kurzhilfe);
+  kurzhilfe();
 
   /* ---------- Ring (SVG) ---------- */
   var ring = $("ring"), maenner = [], ballGruppe, schilder = [];
@@ -201,6 +210,45 @@
     var m = $("meldung"); m.textContent = text; m.hidden = !text;
     m.className = "bk-meldung" + (art ? " " + art : "");
   }
+  function absatz(text, klasse) { var p = document.createElement("p"); p.textContent = text; if (klasse) p.className = klasse; return p; }
+  function codeBlock(text, ersteZeile) {
+    var pre = document.createElement("pre"); pre.className = "tu-fehlercode";
+    text.split("\n").forEach(function (z, i) {
+      if (i) pre.append("\n");
+      if (ersteZeile) { var nr = document.createElement("span"); nr.className = "nr"; nr.textContent = (ersteZeile + i) + " │ "; pre.append(nr); }
+      pre.append(z);
+    });
+    return pre;
+  }
+  // Fehler des eigenen Programms: Ort, Zeile, Erklärung und Tipp wie in der Turtle (fehlerhilfe.js, Zweig «arena»)
+  function fehlerZeigen(f) {
+    var code = editor.getValue(), zeilen = code.split("\n");
+    var h = window.TurtleFehlerhilfe.analysiere({ art: f.art, nachricht: f.nachricht, stapel: f.stapel, code: code, modus: "arena" });
+    var m = $("meldung"); m.textContent = "";
+    var kopf = document.createElement("strong"); kopf.textContent = h.ort ? "Fehler in " + h.ort : "Fehler"; m.append(kopf);
+    if (h.zeile && zeilen[h.zeile - 1] !== undefined && zeilen[h.zeile - 1].trim()) m.append(codeBlock(zeilen[h.zeile - 1].replace(/\s+$/, ""), h.zeile));
+    m.append(absatz(h.was));
+    if (h.tipp) m.append(absatz(h.tipp));
+    m.append(absatz("Python meldet: " + String(f.text || "").replace(/ on line \d+\s*$/, ""), "tu-python"));
+    if (h.mehr || h.beispiel) {
+      var d = document.createElement("details"); d.className = "bk-hinweis"; var su = document.createElement("summary");
+      su.textContent = "Mehr zu diesem Fehler"; d.append(su);
+      if (h.mehr) d.append(absatz(h.mehr));
+      if (h.beispiel) {
+        var bsp = document.createElement("div"); bsp.className = "tu-beispiel";
+        [["So nicht:", h.beispiel.falsch], ["So geht es:", h.beispiel.richtig]].forEach(function (paar) {
+          var box = document.createElement("div"), t = document.createElement("span");
+          t.textContent = paar[0]; box.append(t, codeBlock(paar[1])); bsp.append(box);
+        });
+        d.append(bsp);
+      }
+      m.append(d);
+    }
+    m.className = "bk-meldung fehler"; m.hidden = false;
+    fehlerMarkieren(h.zeile || 0);
+    if (h.zeile && h.zeile <= editor.lineCount()) editor.scrollIntoView({ line: h.zeile - 1, ch: 0 }, 60);
+  }
+
   function zustandText(t) { $("zustand").textContent = t; }
 
   /* ---------- Ablauf ---------- */
@@ -246,6 +294,8 @@
     var k = kaempferLaden();
     if (!k) { meldung("Für das Duell fehlt noch ein Gegner. Öffnen Sie den Link einer Kollegin oder eines Kollegen.", "fehler"); return; }
     clearTimeout(speicherTimer); daten.codes[daten.aktuell] = editor.getValue(); speichern();
+    var hinweise = window.TurtleFehlerhilfe ? window.TurtleFehlerhilfe.pruefeArena(editor.getValue()) : [];
+    if (hinweise.length) meldung("Hinweis: " + hinweise.map(function (x) { return "Zeile " + x.zeile + ": " + x.text; }).join(" "), "");
     namen = k.namen.slice();
     if (k.spieler === 0) namen[0] = (istDuell() && daten.name) ? daten.name : "Sie"; else namen[1] = daten.name || "Sie";
     lauf = {
@@ -270,7 +320,7 @@
 
   function haengt(i) {
     lauf.aus[i] = true;
-    if (i === spielerSlot()) meldung("Ihr Programm gibt keine Befehle mehr ab (vielleicht eine Endlosschleife ohne Befehl). Der Schneemann bleibt stehen.", "fehler");
+    if (i === spielerSlot()) meldung("Ihr Programm gibt keine Befehle mehr ab (vielleicht eine Endlosschleife ohne Befehl wie «wait(1)»). Der Schneemann bleibt stehen.", "fehler");
   }
 
   function blockiert() {
@@ -294,7 +344,7 @@
         var p = lauf.pend[i];
         if (!kern.f[i].aktion && p) {
           lauf.pend[i] = null;
-          if (!kern.start(i, p.name, p.arg)) sende(i, { typ: "antwort", wert: null });
+          if (!kern.start(i, p.name, p.args)) sende(i, { typ: "antwort", wert: null });
         }
       }
       var r = kern.schritt(); lauf.budget--; n++;
@@ -346,9 +396,9 @@
     var m = ev.data;
     if (m.typ === "bereit") {
       lauf.bereit[i] = true;
-      sende(i, { typ: "start", code: lauf.k.code[i], level: lauf.k.level[i] });
+      sende(i, { typ: "start", code: lauf.k.code[i], level: lauf.k.level[i], befehle: K.BEFEHLE, alias: K.ALIAS });
     } else if (m.typ === "befehl") {
-      lauf.pend[i] = { name: String(m.name), arg: m.arg };
+      lauf.pend[i] = { name: String(m.name), args: Array.isArray(m.args) ? m.args : [] };
       pump();
     } else if (m.typ === "aus") {
       if (i === spielerSlot()) ausgabe.textContent += m.text;
@@ -359,11 +409,7 @@
       if (i === spielerSlot()) { zeileMarkieren(0); }
     } else if (m.typ === "fehler") {
       lauf.aus[i] = true;
-      if (i === spielerSlot()) {
-        var z = (m.stapel && m.stapel[0]) || 0;
-        meldung((z ? "Fehler in Zeile " + z + ": " : "Fehler: ") + (m.nachricht || m.text) + " Der Schneemann bleibt stehen.", "fehler");
-        fehlerMarkieren(z); zeileMarkieren(0);
-      }
+      if (i === spielerSlot()) { fehlerZeigen(m); zuruecksetzen(); zustandText("Abgebrochen wegen eines Fehlers."); }
     }
   });
 

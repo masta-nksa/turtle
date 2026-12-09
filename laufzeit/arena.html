@@ -10,37 +10,52 @@
 <script>
 /* Läuft in einem Sandbox-iframe ohne eigenen Ursprung (ein Kämpfer pro iframe).
    Jeder Befehl des Moduls «kampf» meldet sich bei der Seite (Schiedsrichter) und wartet auf die Antwort.
-   Nachrichten von der Seite:  start {code, level} · antwort {wert}
-   Nachrichten an die Seite:   bereit · befehl {name, arg} · aus {text} · zeile {zeile}
+   Nachrichten von der Seite:  start {code, level, befehle, alias} · antwort {wert}
+   Nachrichten an die Seite:   bereit · befehl {name, args} · aus {text} · zeile {zeile}
                                · fertig · fehler {text, art, nachricht, stapel} */
 (function () {
   "use strict";
   function senden(m) { parent.postMessage(m, "*"); }
-  var antwort = null, level = null;
-  var BEFEHLE = { vor: 1, drehe_links: 1, drehe_rechts: 1, warte: 1, wirf: 2, abstand: 4, winkel_zum_gegner: 4, am_rand: 4, ducke: 5, leben: 5, energie: 5, gegner_leben: 5 };
+  var antwort = null, level = null, befehle = {}, alias = {};
 
   // fester Zufall: dasselbe Programm kämpft immer gleich
   (function () { var s = 12345; Math.random = function () { s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; })();
 
-  Sk.KampfBruecke = function (name, arg) {
-    if (level !== null && BEFEHLE[name] > level) {
-      throw new Sk.builtin.RuntimeError("«" + name + "» gibt es erst ab Level " + BEFEHLE[name] + ".");
+  function zahlPruefen(name, w) {
+    var ok = typeof w === "number" || (Array.isArray(w) && w.length === 2 && typeof w[0] === "number" && typeof w[1] === "number");
+    if (!ok) throw new Sk.builtin.TypeError(name + "() needs numbers");
+  }
+  // name: Name, wie ihn das Programm benutzt (auch Kurzform); args: Liste der Python-Argumente als JS-Werte
+  Sk.KampfBruecke = function (name, args) {
+    var echt = alias[name] || name, d = befehle[echt];
+    if (!d) throw new Sk.builtin.NameError("name '" + name + "' is not defined");
+    if (level !== null && d.ab > level) {
+      throw new Sk.builtin.RuntimeError("«" + echt + "» gibt es erst ab Level " + d.ab + ".");
     }
-    return new Promise(function (ja) { antwort = ja; senden({ typ: "befehl", name: name, arg: arg }); });
+    if (args.length < d.an[0] || args.length > d.an[1]) {
+      var soll = d.an[0] === d.an[1] ? "exactly " + d.an[0] : "between " + d.an[0] + " and " + d.an[1];
+      throw new Sk.builtin.TypeError(name + "() takes " + soll + " argument" + (d.an[1] === 1 && d.an[0] === 1 ? "" : "s") + " (" + args.length + " given)");
+    }
+    args.forEach(function (w) { zahlPruefen(name, w); });
+    return new Promise(function (ja) { antwort = ja; senden({ typ: "befehl", name: echt, args: args }); });
   };
 
-  // Modul «kampf» (JavaScript-Modul für Skulpt): from kampf import *
-  Sk.builtinFiles = Sk.builtinFiles || { files: {} };
-  Sk.builtinFiles.files["src/lib/kampf.js"] =
-    "var $builtinmodule = function (name) {" +
-    " var mod = {};" +
-    " ['vor','drehe_links','drehe_rechts','warte','wirf','ducke','abstand','winkel_zum_gegner','am_rand','leben','energie','gegner_leben'].forEach(function (n) {" +
-    "  mod[n] = new Sk.builtin.func(function (a) {" +
-    "   var arg = (a === undefined) ? null : Sk.ffi.remapToJs(a);" +
-    "   return Sk.misceval.promiseToSuspension(Sk.KampfBruecke(n, arg).then(function (r) { return Sk.ffi.remapToPy(r); }));" +
-    "  });" +
-    " });" +
-    " return mod; };";
+  // Modul für Skulpt (JavaScript-Modul): «from turtle import *» und «from kampf import *» geben dasselbe
+  function modulQuelle() {
+    var namen = Object.keys(befehle).concat(Object.keys(alias));
+    return "var $builtinmodule = function (name) {" +
+      " var mod = {}, tupel = " + JSON.stringify(Object.keys(befehle).filter(function (n) { return befehle[n].tupel; })) + "," +
+      " alias = " + JSON.stringify(alias) + ";" +
+      " " + JSON.stringify(namen) + ".forEach(function (n) {" +
+      "  mod[n] = new Sk.builtin.func(function () {" +
+      "   var args = Array.prototype.slice.call(arguments).map(function (a) { return Sk.ffi.remapToJs(a); });" +
+      "   return Sk.misceval.promiseToSuspension(Sk.KampfBruecke(n, args).then(function (r) {" +
+      "    if (Array.isArray(r)) return new Sk.builtin.tuple(r.map(function (x) { return Sk.ffi.remapToPy(x); }));" +
+      "    return Sk.ffi.remapToPy(r); }));" +
+      "  });" +
+      " });" +
+      " return mod; };";
+  }
 
   function lesen(name) {
     if (Sk.builtinFiles === undefined || Sk.builtinFiles.files[name] === undefined) throw "Datei nicht gefunden: '" + name + "'";
@@ -67,6 +82,10 @@
   }
 
   function start(code) {
+    var quelle = modulQuelle();
+    Sk.builtinFiles = Sk.builtinFiles || { files: {} };
+    Sk.builtinFiles.files["src/lib/kampf.js"] = quelle;
+    Sk.builtinFiles.files["src/lib/turtle.js"] = quelle;   // in der Arena meint «turtle» die Kampfbefehle
     Sk.configure({
       output: function (t) { senden({ typ: "aus", text: t }); },
       read: lesen, __future__: Sk.python3, yieldLimit: 50,
@@ -81,7 +100,9 @@
   window.addEventListener("message", function (e) {
     if (e.source !== parent || !e.data) return;
     var m = e.data;
-    if (m.typ === "start" && typeof m.code === "string") { level = typeof m.level === "number" ? m.level : null; start(m.code); }
+    if (m.typ === "start" && typeof m.code === "string") {
+      level = typeof m.level === "number" ? m.level : null; befehle = m.befehle || {}; alias = m.alias || {}; start(m.code);
+    }
     else if (m.typ === "antwort" && antwort) { var f = antwort; antwort = null; f(m.wert === undefined ? null : m.wert); }
   });
   senden({ typ: "bereit" });

@@ -97,10 +97,16 @@ Ein weiteres Design: Block in `designs.css`, Eintrag in `DESIGNS` (`design.js`) 
 ## Arena «Kampfschneemann»
 
 Zusatzprojekt: `arena.html` (auch über `?arena`, die Hauptseite leitet weiter). Man programmiert einen
-Schneemann, der in einem runden Ring gegen einen anderen kämpft. Das Programm beginnt mit
-`from kampf import *` und nutzt `vor(n)`, `drehe_links(w)`, `drehe_rechts(w)`, `warte(n)`, `wirf()`,
-`ducke()` und die Abfragen `abstand()`, `winkel_zum_gegner()`, `am_rand()`, `leben()`, `energie()`,
-`gegner_leben()` (jede Abfrage kostet einen Tick).
+Schneemann, der in einem runden Ring gegen einen anderen kämpft. Das Programm beginnt wie in der Turtle
+mit `from turtle import *` (in der Arena liefert das die Kampfbefehle; `from kampf import *` geht auch):
+
+- **Turtle-Befehle** wie in der Turtle: `forward(n)`/`fd`, `backward(n)`/`back`/`bk`, `left(w)`/`lt`,
+  `right(w)`/`rt` (immer ab Level 1), später `setheading`, `heading()`, `xcor()`, `ycor()`,
+  `position()`, `distance(x, y)`, `towards(x, y)`.
+- **Neu**: `wait(n)`, `throw_snowball()`, `duck()` und die Abfragen `enemy_distance()`,
+  `enemy_angle()`, `enemy_pos()`, `at_edge()`, `life()`, `energy()`, `enemy_life()`. Jede Abfrage kostet einen Tick.
+- Die ersten deutschen Namen (`vor`, `drehe_links`, `wirf` …) laufen als Kurzform weiter, stehen aber
+  nicht in der Doku.
 
 - **Level 1–6** vom Einfachen zum Schwierigen: Bewegen, Werfen, Schleifen, Sensoren und `if`, Ducken
   und Energie, Meisterkampf. Jedes Level schaltet Befehle frei (ein gesperrter Befehl meldet «gibt es
@@ -117,7 +123,11 @@ Schneemann, der in einem runden Ring gegen einen anderen kämpft. Das Programm b
   `kampf`); jeder Befehl wartet auf die Antwort der Seite. Ein Tick läuft erst, wenn beide Programme
   einen Befehl abgegeben haben oder beschäftigt sind. Ein Programm ohne Befehl (Endlosschleife) wird
   nach 6 s angehalten. Tempo-Regler wie in der Turtle, «Turbo» rechnet ohne Wartezeit.
-- Offen: Einträge in Doku/Kurzhilfe/Fehlerhilfe, Arena im Kursmodus.
+- **Doku und Hilfe**: Knopf «Doku» wie in der Turtle (`assets/arenabefehle.js`: Befehle mit «ab Level n» und
+  Konzepte, gebaut mit `TurtleBefehle.erzeuge` aus `befehle.js`), Kurzhilfe unter dem Editor und deutsche
+  Fehlerhilfe im Zweig `modus: "arena"` von `fehlerhilfe.js` (fehlender Import, Turtle-Befehle ohne Arena-Entsprechung,
+  Tippfehler, gesperrte Befehle, falsche Argumente) samt Hinweisen vor dem Start (`pruefeArena`).
+- Offen: Arena im Kursmodus.
 
 ## Kurzhilfe
 

@@ -89,6 +89,7 @@
     var su = el("summary");
     su.append(aufrufEl(e.aufruf));
     if (mitOrt) su.append(" ", el("small", null, e.ebene + " · " + e.gruppe));
+    if (e.ab) su.append(" ", el("small", null, "ab Level " + e.ab));
     su.append(el("span", "tu-doku-kurz", e.text));
     d.append(su);
 

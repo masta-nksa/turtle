@@ -16,6 +16,7 @@ var DATEIEN = [
   "assets/app.js",
   "assets/arena.css",
   "assets/arena.js",
+  "assets/arenabefehle.js",
   "assets/arenakern.js",
   "assets/basis.css",
   "assets/befehle.js",

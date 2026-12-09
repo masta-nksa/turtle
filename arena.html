@@ -47,13 +47,13 @@
       <div class="tu-sektionkopf"><h2 id="bauTitel">Programm</h2></div>
       <div class="bk-leiste">
         <span class="tu-gespeichert" id="gespeichert" role="status" aria-live="polite"></span>
-        <span class="bk-leiste-knoepfe"><button type="button" class="bk-knopf" id="knopfStartcode">Zurück zum Startcode</button></span>
+        <span class="bk-leiste-knoepfe">
+          <button type="button" class="bk-knopf" id="knopfStartcode">Zurück zum Startcode</button>
+          <button type="button" class="bk-knopf tu-doku-knopf" id="knopfDoku" aria-controls="doku" aria-expanded="false" title="Befehle und Konzepte nachschlagen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5C2 2.7 2.7 2 3.5 2H7v12H3.5C2.7 14 2 13.3 2 12.5zM14 3.5c0-.8-.7-1.5-1.5-1.5H9v12h3.5c.8 0 1.5-.7 1.5-1.5z"/></svg>Doku</button>
+        </span>
       </div>
       <div class="tu-editor"><textarea id="code" aria-label="Python-Programm des Schneemanns"></textarea></div>
-      <details class="bk-hinweis ar-befehle">
-        <summary>Befehle</summary>
-        <div id="befehle"></div>
-      </details>
+      <p class="tu-kurzhilfe" id="kurzhilfe" aria-live="polite"></p>
     </section>
 
     <section class="bk-lauf" aria-labelledby="ringTitel">
@@ -78,6 +78,23 @@
   </div>
 </div>
 
+<aside class="tu-doku" id="doku" aria-labelledby="dokuTitel" hidden>
+  <div class="tu-doku-kopf">
+    <h2 id="dokuTitel">Doku</h2>
+    <button type="button" class="bk-knopf" id="dokuZu" title="Doku schliessen (Esc)">Schliessen</button>
+  </div>
+  <div class="tu-doku-reiter" role="group" aria-label="Bereich der Doku">
+    <button type="button" class="bk-reihe" id="dokuReiterBefehle" aria-pressed="true" title="Kurzreferenz: Aufruf, Erklärung, Beispiel">Befehle</button>
+    <button type="button" class="bk-reihe" id="dokuReiterKonzepte" aria-pressed="false" title="Erklärungen mit Beispielen und Stolpersteinen">Konzepte</button>
+  </div>
+  <div class="tu-doku-suchzeile">
+    <input type="search" class="tu-doku-suche" id="dokuSuche" placeholder="Suchen, z. B. werfen, Winkel" aria-label="In Befehlen und Konzepten suchen" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <select class="tu-wahl" id="dokuGruppe" aria-label="Zu einer Gruppe springen"><option value="">Gruppe …</option></select>
+  </div>
+  <p class="tu-doku-info" id="dokuInfo" role="status" aria-live="polite"></p>
+  <div class="tu-doku-liste" id="dokuListe"></div>
+</aside>
+
 <dialog class="bk-bild tu-dialog" id="importDialog" aria-labelledby="importTitel">
   <h2 id="importTitel">Gegner erhalten</h2>
   <p class="bk-bild-hilfe" id="importText"></p>
@@ -93,8 +110,13 @@
 <script src="vendor/closebrackets.js"></script>
 <script src="vendor/matchbrackets.js"></script>
 <script src="vendor/lz-string.min.js"></script>
+<script src="assets/befehle.js"></script>
+<script src="assets/kurs.js"></script>
+<script src="assets/arenabefehle.js"></script>
+<script src="assets/fehlerhilfe.js"></script>
 <script src="assets/arenakern.js"></script>
 <script src="assets/arena.js"></script>
+<script src="assets/doku.js"></script>
 <script src="assets/design.js"></script>
 </body>
 </html>

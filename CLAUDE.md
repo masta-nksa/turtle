@@ -40,7 +40,7 @@ Fachliche Doku (Aufbau, Bedienung, Speichern, Teilen): siehe `README.md`.
 - Designs: ohne gespeicherte Wahl (`turtle.design.v1`) gilt Winter vom 1.12. bis 6.1., sonst Klassisch; eine Wahl gilt immer.
   Dekoration nur CSS/SVG, hinter dem Inhalt, `pointer-events:none`, Animation über `transform`.
 - Arena (`arena.html`, `assets/arena*.js`): Regeln nur in `arenakern.js` (ohne DOM, deterministisch, kein Zufall);
-  Schülercode nur in `laufzeit/arena.html`; Duell-Link nie automatisch starten; Plätze im Ring nach Code-Reihenfolge.
+  Schülercode nur in `laufzeit/arena.html`; in der Arena meint `from turtle import *` die Kampfbefehle (Turtle-Namen zuerst, neue Namen englisch); Doku-Beispiele (`arenabefehle.js`) laufen dort mit `from turtle import *` davor; Duell-Link nie automatisch starten; Plätze im Ring nach Code-Reihenfolge.
 - Offline: neue Dateien in `DATEIEN` in `sw.js` eintragen; `vendor/` geändert → `VERSION` hochzählen.
 
 ## Testen
@@ -60,7 +60,7 @@ Vorhersage mit «Ohne Vorhersage starten», Fragen `vorher`/`nachher` (Bild, Tex
 Neuladen), Ideenkarten, `?werkzeug=frage`, Freigabe weich und mit `freigabe`, Prüfung,
 Selbst-Abhaken, `weiterVon`, Neuladen, kaputter oder fehlender Kurs, Kurs offline), Spiel mit `onkey`/`ontimer` (Tasten ohne Klick,
 Pause), Doku (alle Beispiele aus Befehlen und Konzepten im Tool ausführen, Reiter, Kurs-Etiketten → Konzept, Suche mit node über `befehle.js`, Sprung aus
-Kurzhilfe und Fehlerhilfe, Vorschläge beim Tippen (`fo`, `color`, in Klammern, nicht in Texten; Höhe fest), Esc vor Vollbild), `pruefung.js` und `kurs.js` direkt mit node, Handy-Breite (kein horizontales Scrollen), Hell/Dunkel, Arena (alle 6 Level mit Lösungsprogrammen im Turbo, Duell mit zwei Kontexten und Teilen-Link, kaputter Link, Kernregeln mit node), Designs Klassisch/Blüte/Winter (Datum auf 15. Dezember und 15. Juni setzen, Wahl bleibt nach Neuladen; auch bei dunklem System hell, Knopf weg im Vollbild, Dekoration weg im Vollbild, Reduced Motion), Einrückungslinien im Editor, Zoom beim Verlassen des
+Kurzhilfe und Fehlerhilfe, Vorschläge beim Tippen (`fo`, `color`, in Klammern, nicht in Texten; Höhe fest), Esc vor Vollbild), `pruefung.js` und `kurs.js` direkt mit node, Handy-Breite (kein horizontales Scrollen), Hell/Dunkel, Arena (alle Doku-Beispiele im Duell, Fehlerhilfe mit node und im Browser, alle 6 Level mit Lösungsprogrammen im Turbo, Duell mit zwei Kontexten und Teilen-Link, kaputter Link, Kernregeln mit node), Designs Klassisch/Blüte/Winter (Datum auf 15. Dezember und 15. Juni setzen, Wahl bleibt nach Neuladen; auch bei dunklem System hell, Knopf weg im Vollbild, Dekoration weg im Vollbild, Reduced Motion), Einrückungslinien im Editor, Zoom beim Verlassen des
 Feldes, Koordinatensystem, Zeiger-Koordinaten (gezoomt mit `onscreenclick` vergleichen), Vollbild Programm/Feld
 (Desktop, iPad quer/hoch, Handy: Feld ganz sichtbar, kein Scrollen der Seite), Fehlermeldungen (`fehlerhilfe.js` direkt mit node prüfen), offline
 (`context.setOffline(true)`: Seite offen ohne Service Worker, und mit Service Worker neu laden).

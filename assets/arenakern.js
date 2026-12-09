@@ -16,37 +16,48 @@
   var REMPEL_SCHADEN = 4, REMPEL_PAUSE = 6, RAND_SCHADEN = 2;
   var MAX_TICKS = 1800;
 
-  // Befehle und das Level, ab dem sie gelten (0 = immer, ausser im Level-Modus)
+  // Befehle der Schneemänner: ab = Level, an = Zahl der Argumente (min, max), tupel = Ergebnis ist ein Paar.
+  // Turtle-Namen (forward, left, heading …) verhalten sich wie in der Turtle; neu sind throw_snowball, duck, wait und enemy_*.
   var BEFEHLE = {
-    vor: 1, drehe_links: 1, drehe_rechts: 1, warte: 1,
-    wirf: 2,
-    abstand: 4, winkel_zum_gegner: 4, am_rand: 4,
-    ducke: 5, leben: 5, energie: 5, gegner_leben: 5
+    forward: { ab: 1, an: [1, 1] }, backward: { ab: 1, an: [1, 1] }, left: { ab: 1, an: [1, 1] }, right: { ab: 1, an: [1, 1] },
+    wait: { ab: 1, an: [1, 1] },
+    throw_snowball: { ab: 2, an: [0, 0] },
+    enemy_distance: { ab: 4, an: [0, 0] }, enemy_angle: { ab: 4, an: [0, 0] }, enemy_pos: { ab: 4, an: [0, 0], tupel: true },
+    at_edge: { ab: 4, an: [0, 0] }, heading: { ab: 4, an: [0, 0] }, xcor: { ab: 4, an: [0, 0] }, ycor: { ab: 4, an: [0, 0] },
+    position: { ab: 4, an: [0, 0], tupel: true }, distance: { ab: 4, an: [1, 2] }, towards: { ab: 4, an: [1, 2] },
+    setheading: { ab: 4, an: [1, 1] },
+    duck: { ab: 5, an: [0, 0] }, life: { ab: 5, an: [0, 0] }, energy: { ab: 5, an: [0, 0] }, enemy_life: { ab: 5, an: [0, 0] }
+  };
+  // Kurzformen der Turtle und die ersten deutschen Namen (laufen weiter, stehen aber nicht in der Doku)
+  var ALIAS = {
+    fd: "forward", back: "backward", bk: "backward", lt: "left", rt: "right", seth: "setheading", pos: "position",
+    vor: "forward", drehe_links: "left", drehe_rechts: "right", warte: "wait", wirf: "throw_snowball", ducke: "duck",
+    abstand: "enemy_distance", winkel_zum_gegner: "enemy_angle", am_rand: "at_edge", leben: "life", energie: "energy", gegner_leben: "enemy_life"
   };
 
   var LEVEL = [
-    { nr: 1, name: "Erste Schritte", ziel: "Schubsen Sie den Schneemann mit «vor» und den Drehbefehlen aus dem Ring oder ausser Gefecht.",
+    { nr: 1, name: "Erste Schritte", ziel: "Schubsen Sie den Schneemann mit «forward» und den Drehbefehlen aus dem Ring oder ausser Gefecht.",
       bot: "ruhig", botName: "Ruhiger Schneemann",
-      neu: "vor(n), drehe_links(w), drehe_rechts(w), warte(n)" },
+      neu: "forward(n), backward(n), left(w), right(w), wait(n)" },
     { nr: 2, name: "Schneebälle", ziel: "Drehen Sie sich zum Gegner und werfen Sie Schneebälle.",
-      bot: "ruhig", botName: "Zielscheibe", neu: "wirf() (kostet 20 Energie)" },
+      bot: "ruhig", botName: "Zielscheibe", neu: "throw_snowball() (kostet 20 Energie)" },
     { nr: 3, name: "Schleifen", ziel: "Der Gegner läuft Kreise. Wiederholen Sie Befehle mit for oder while.",
       bot: "kreis", botName: "Kreisläufer", neu: "Schleifen: for, while" },
     { nr: 4, name: "Sensoren", ziel: "Der Gegner weicht aus. Fragen Sie Abstand und Richtung ab und entscheiden Sie mit if.",
-      bot: "ausweich", botName: "Ausweicher", neu: "abstand(), winkel_zum_gegner(), am_rand()" },
+      bot: "ausweich", botName: "Ausweicher", neu: "enemy_distance(), enemy_angle(), at_edge(), heading(), xcor(), ycor(), position(), distance(), towards(), setheading()" },
     { nr: 5, name: "Ducken und Energie", ziel: "Der Gegner wirft zurück. Ducken Sie sich im richtigen Moment und achten Sie auf Ihre Energie.",
-      bot: "werfer", botName: "Werfer", neu: "ducke(), leben(), energie(), gegner_leben()" },
+      bot: "werfer", botName: "Werfer", neu: "duck(), life(), energy(), enemy_life()" },
     { nr: 6, name: "Meisterkampf", ziel: "Besiegen Sie den Meister mit allem, was Sie gelernt haben.",
       bot: "meister", botName: "Meister", neu: "alle Befehle" }
   ];
 
   // Bot-Programme (Python); laufen genau wie Programme der Schüler
   var BOTS = {
-    ruhig: "from kampf import *\n\nwhile True:\n    warte(50)\n",
-    kreis: "from kampf import *\n\nwhile True:\n    vor(30)\n    drehe_links(45)\n",
-    ausweich: "from kampf import *\n\nwhile True:\n    if am_rand():\n        drehe_links(150)\n    elif abstand() < 90:\n        drehe_rechts(90)\n        vor(50)\n    else:\n        warte(5)\n",
-    werfer: "from kampf import *\n\nwhile True:\n    w = winkel_zum_gegner()\n    if w > 8:\n        drehe_links(w)\n    elif w < -8:\n        drehe_rechts(-w)\n    else:\n        wirf()\n",
-    meister: "from kampf import *\n\nwhile True:\n    w = winkel_zum_gegner()\n    if am_rand():\n        drehe_links(150)\n        vor(40)\n    elif w > 6:\n        drehe_links(w)\n    elif w < -6:\n        drehe_rechts(-w)\n    elif abstand() < 60:\n        ducke()\n        drehe_links(180)\n        vor(80)\n    elif energie() >= 20:\n        wirf()\n    else:\n        ducke()\n"
+    ruhig: "from turtle import *\n\nwhile True:\n    wait(50)\n",
+    kreis: "from turtle import *\n\nwhile True:\n    forward(30)\n    left(45)\n",
+    ausweich: "from turtle import *\n\nwhile True:\n    if at_edge():\n        left(150)\n    elif enemy_distance() < 90:\n        right(90)\n        forward(50)\n    else:\n        wait(5)\n",
+    werfer: "from turtle import *\n\nwhile True:\n    w = enemy_angle()\n    if w > 8:\n        left(w)\n    elif w < -8:\n        right(-w)\n    else:\n        throw_snowball()\n",
+    meister: "from turtle import *\n\nwhile True:\n    w = enemy_angle()\n    if at_edge():\n        left(150)\n        forward(40)\n    elif w > 6:\n        left(w)\n    elif w < -6:\n        right(-w)\n    elif enemy_distance() < 60:\n        duck()\n        left(180)\n        forward(80)\n    elif energy() >= 20:\n        throw_snowball()\n    else:\n        duck()\n"
   };
 
   function norm(w) { w = w % 360; if (w > 180) w -= 360; if (w <= -180) w += 360; return w; }
@@ -72,26 +83,50 @@
     }
 
     // Beginnt einen Befehl (nur wenn der Kämpfer frei ist). Sensoren kosten einen Tick.
-    a.start = function (i, name, arg) {
-      var f = a.f[i], n;
+    function r1(x) { return Math.round(x * 10) / 10; }
+    function ziel(args) {   // Punkt als (x, y) oder als Paar
+      var p = args[0];
+      if (args.length === 1 && Array.isArray(p)) return [Number(p[0]), Number(p[1])];
+      return [Number(args[0]), Number(args[1])];
+    }
+
+    // Beginnt einen Befehl (nur wenn der Kämpfer frei ist). Abfragen kosten einen Tick.
+    // args: Liste der Argumente (Zahlen oder ein Zahlenpaar). Rückgabe false: unbekannter Befehl.
+    a.start = function (i, name, args) {
+      var f = a.f[i], n, z;
+      args = Array.isArray(args) ? args : (args === null || args === undefined ? [] : [args]);
+      name = ALIAS[name] || name;
       if (f.aktion || a.ende) return false;
+      function sensor(w) { f.aktion = { typ: "sensor", rest: 1, wert: w }; }
       switch (name) {
-        case "vor": n = klemmen(zahl(arg, 0), -200, 200); f.aktion = { typ: "vor", rest: Math.max(1, Math.ceil(Math.abs(n) / TEMPO_VOR)), strecke: n }; break;
-        case "drehe_links": case "drehe_rechts":
-          n = klemmen(zahl(arg, 0), -720, 720); if (name === "drehe_rechts") n = -n;
+        case "forward": case "backward":
+          n = klemmen(zahl(args[0], 0), -200, 200); if (name === "backward") n = -n;
+          f.aktion = { typ: "vor", rest: Math.max(1, Math.ceil(Math.abs(n) / TEMPO_VOR)), strecke: n }; break;
+        case "left": case "right":
+          n = klemmen(zahl(args[0], 0), -720, 720); if (name === "right") n = -n;
           f.aktion = { typ: "drehe", rest: Math.max(1, Math.ceil(Math.abs(n) / TEMPO_DREHEN)), winkel: n }; break;
-        case "warte": f.aktion = { typ: "warte", rest: klemmen(zahl(arg, 1), 1, 100) }; break;
-        case "wirf":
+        case "setheading":
+          n = norm(Number(args[0]) - f.w); if (!isFinite(n)) n = 0;
+          f.aktion = { typ: "drehe", rest: Math.max(1, Math.ceil(Math.abs(n) / TEMPO_DREHEN)), winkel: n }; break;
+        case "wait": f.aktion = { typ: "warte", rest: klemmen(zahl(args[0], 1), 1, 100) }; break;
+        case "throw_snowball":
           f.aktion = { typ: "wirf", rest: WURF_DAUER, hat: f.energie >= WURF_KOSTEN };
           if (f.aktion.hat) f.energie -= WURF_KOSTEN;
           break;
-        case "ducke": f.aktion = { typ: "ducke", rest: DUCK_DAUER }; f.duckt = true; break;
-        case "abstand": f.aktion = { typ: "sensor", rest: 1, wert: Math.round(abstand(i)) }; break;
-        case "winkel_zum_gegner": f.aktion = { typ: "sensor", rest: 1, wert: Math.round(winkelZum(i)) }; break;
-        case "am_rand": f.aktion = { typ: "sensor", rest: 1, wert: Math.hypot(f.x, f.y) > RING - KOERPER - 20 }; break;
-        case "leben": f.aktion = { typ: "sensor", rest: 1, wert: Math.round(f.leben) }; break;
-        case "energie": f.aktion = { typ: "sensor", rest: 1, wert: Math.round(f.energie) }; break;
-        case "gegner_leben": f.aktion = { typ: "sensor", rest: 1, wert: Math.round(gegner(i).leben) }; break;
+        case "duck": f.aktion = { typ: "ducke", rest: DUCK_DAUER }; f.duckt = true; break;
+        case "enemy_distance": sensor(Math.round(abstand(i))); break;
+        case "enemy_angle": sensor(Math.round(winkelZum(i))); break;
+        case "enemy_pos": sensor([r1(gegner(i).x), r1(gegner(i).y)]); break;
+        case "at_edge": sensor(Math.hypot(f.x, f.y) > RING - KOERPER - 20); break;
+        case "life": sensor(Math.round(f.leben)); break;
+        case "energy": sensor(Math.round(f.energie)); break;
+        case "enemy_life": sensor(Math.round(gegner(i).leben)); break;
+        case "heading": sensor(r1((f.w + 360) % 360)); break;
+        case "xcor": sensor(r1(f.x)); break;
+        case "ycor": sensor(r1(f.y)); break;
+        case "position": sensor([r1(f.x), r1(f.y)]); break;
+        case "distance": z = ziel(args); sensor(isFinite(z[0] + z[1]) ? r1(Math.hypot(z[0] - f.x, z[1] - f.y)) : 0); break;
+        case "towards": z = ziel(args); sensor(isFinite(z[0] + z[1]) ? r1((Math.atan2(z[1] - f.y, z[0] - f.x) * 180 / Math.PI + 360) % 360) : 0); break;
         default: return false;
       }
       return true;
@@ -162,6 +197,6 @@
     return a;
   }
 
-  var kern = { neu: neu, BEFEHLE: BEFEHLE, LEVEL: LEVEL, BOTS: BOTS, RING: RING, KOERPER: KOERPER, MAX_TICKS: MAX_TICKS };
+  var kern = { neu: neu, BEFEHLE: BEFEHLE, ALIAS: ALIAS, LEVEL: LEVEL, BOTS: BOTS, RING: RING, KOERPER: KOERPER, MAX_TICKS: MAX_TICKS };
   if (typeof module !== "undefined" && module.exports) module.exports = kern; else wurzel.ArenaKern = kern;
 })(typeof window !== "undefined" ? window : this);

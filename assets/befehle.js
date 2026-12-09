@@ -9,7 +9,7 @@
   // «# …» = Ebene, anderer Text = Gruppe; sonst [Namen (erster = Hauptname, weitere = Kurzformen), Aufruf, Erklärung, Zusatz]
   // Aufruf in Python-Schreibweise: Parameter mit «=» sind freiwillig (die Doku zeigt sie grau).
   // Zusatz (freiwillig): bsp = Beispiel (nur, wenn es ohne Tasten, Klicks oder Eingaben läuft),
-  // such = Stichwörter für die Suche, siehe = verwandte Befehle
+  // such = Stichwörter für die Suche, siehe = verwandte Befehle, ab = Level, ab dem ein Arena-Befehl gilt
   var LISTE = [
     "# Turtle",
     "Bewegen",
@@ -188,11 +188,11 @@
   // Konzepte: Erklärungen mit ausführlichem Beispiel und Stolpersteinen (Kurstext-Format, siehe kurs.js
   // bloecke). Nach oinf.hexcode.ch (Nicolas Ruh). Jeder Codeblock läuft mit «from turtle import *» davor.
   // befehle: Einträge der Kurzreferenz, die dazugehören (dort erscheint ein Verweis aufs Konzept).
-  var KONZEPTE = KONZEPTE_DATEN();
 
   /* ---------- Verzeichnis --------------------------------------- */
 
   // Einträge: art «befehl» (Kurzreferenz) oder «konzept». Gruppen: [{ebene, gruppe}] in Reihenfolge.
+  function erzeuge(LISTE, KONZEPTE) {
   var NACH_NAME = {}, EINTRAEGE = [], GRUPPEN = [], KONZEPT = {}, TOOL_KONZEPTE = {};
   var ebene = "", gruppe = "";
   LISTE.forEach(function (e) {
@@ -203,7 +203,7 @@
     }
     var z = e[3] || {};
     var eintrag = { art: "befehl", id: e[0][0], name: e[0][0], namen: e[0], aufruf: e[1], text: e[2],
-      bsp: z.bsp || "", such: z.such || "", siehe: z.siehe || [], ebene: ebene, gruppe: gruppe, konzepte: [] };
+      bsp: z.bsp || "", such: z.such || "", siehe: z.siehe || [], ab: z.ab || 0, ebene: ebene, gruppe: gruppe, konzepte: [] };
     e[0].forEach(function (n) { NACH_NAME[n] = eintrag; });
     EINTRAEGE.push(eintrag);
   });
@@ -359,6 +359,11 @@
     return treffer.map(function (t) { return t.eintrag; });
   }
 
+  var api = { liste: LISTE, nachName: NACH_NAME, beiCursor: beiCursor, vorschlaege: vorschlaege, eintraege: EINTRAEGE, gruppen: GRUPPEN,
+    suche: suche, konzept: KONZEPT, konzepte: konzepte, toolKonzepte: TOOL_KONZEPTE, kursKonzepte: kursKonzepte };
+  return api;
+  }
+
   function KONZEPTE_DATEN() {
     return [
       { id: "befehle", titel: "Befehle und Koordinaten", kurz: "Wie die Turtle Befehle ausführt: Reihenfolge, Richtung, Koordinaten.",
@@ -406,8 +411,9 @@
     ];
   }
 
-  var api = { liste: LISTE, nachName: NACH_NAME, beiCursor: beiCursor, vorschlaege: vorschlaege, eintraege: EINTRAEGE, gruppen: GRUPPEN,
-    suche: suche, konzept: KONZEPT, konzepte: konzepte, toolKonzepte: TOOL_KONZEPTE, kursKonzepte: kursKonzepte };
+  // Turtle-Daten; die Arena baut mit erzeuge() ihr eigenes Verzeichnis (assets/arenabefehle.js)
+  var api = erzeuge(LISTE, KONZEPTE_DATEN());
+  api.erzeuge = erzeuge;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else global.TurtleBefehle = api;
 })(this);

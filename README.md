@@ -80,8 +80,8 @@ Regel in `design-start.js` und `design.js`). `assets/design-start.js` setzt das 
 `basis.css` und `turtle.css`, zuletzt geladen). Im Vollbild ist der Knopf ausgeblendet.
 
 Winter dekoriert nur mit CSS und SVG (Data-URIs in `designs.css`, keine Fremddateien): zwei Ebenen
-fallender Schnee fest hinter dem Inhalt (`html::before/::after`, nur `transform`), eine Lichterkette
-am Seitenkopf (`body::after`, läuft mit), Eisschimmer im Titel, ❄ vor der Kopfzeile. Die
+fallender Schnee fest hinter dem Inhalt (`html::before/::after`, nur `transform`), eine Schneedecke mit Eiszapfen
+am Seitenkopf (`body::after`) und eine Schneewehe am Seitenfuss (`body::before`), Eisschimmer im Titel, ❄ vor der Kopfzeile. Die
 Zeichenfläche bleibt weiss. Bei «Bewegung reduzieren» stehen die Flocken still, im Vollbild und im
 Druck entfällt die Dekoration. Löst man eine Kursaufgabe mit passender Zeichnung, steigen in Blüte
 Blumen auf, in Winter fallen ❄ ⛄ 🎄 ✨ (`TurtleDesign.erfolg()`, nicht bei «Bewegung reduzieren»).

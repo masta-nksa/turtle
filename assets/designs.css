@@ -48,7 +48,7 @@ html:root[data-design="winter"]{
 }
 html[data-design="winter"] body{
   background-color:var(--ground);
-  background-image:linear-gradient(180deg,#dcecf8 0,rgba(241,247,252,0) 460px);background-repeat:no-repeat;
+  background-image:linear-gradient(180deg,#cfe4f5 0,#e6f1fa 260px,#f1f7fc 620px);background-repeat:no-repeat;
   position:relative;
 }
 html[data-design="winter"] h1{
@@ -68,24 +68,28 @@ html[data-design="winter"]::after{top:-520px;height:calc(100% + 520px);backgroun
 @keyframes schneefall1{to{transform:translate3d(0,380px,0)}}
 @keyframes schneefall2{to{transform:translate3d(0,520px,0)}}
 
-/* Girlande am Kopf der Seite (läuft mit, überdeckt nichts) */
+/* Schneedecke mit Eiszapfen am Kopf, Schneewehe am Fuss der Seite (überdecken nichts) */
+html[data-design="winter"] body:not([data-vollbild]) .bk{padding-top:46px}
 html[data-design="winter"] body::after{
-  content:"";position:absolute;top:0;left:0;right:0;height:34px;z-index:1;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='34' viewBox='0 0 120 34'%3E%3Cpath d='M0 3Q60 30 120 3' fill='none' stroke='%232f6b4f' stroke-width='2'/%3E%3Cpath d='M30 14.5 v3' stroke='%232f6b4f' stroke-width='1.5'/%3E%3Cellipse cx='30' cy='22.5' rx='4' ry='5.5' fill='%23d62839'/%3E%3Cellipse cx='28.8' cy='20.5' rx='1.2' ry='1.8' fill='%23fff' opacity='.7'/%3E%3Cpath d='M60 18 v3' stroke='%232f6b4f' stroke-width='1.5'/%3E%3Cellipse cx='60' cy='26' rx='4' ry='5.5' fill='%23f2b705'/%3E%3Cellipse cx='58.8' cy='24' rx='1.2' ry='1.8' fill='%23fff' opacity='.7'/%3E%3Cpath d='M90 14.5 v3' stroke='%232f6b4f' stroke-width='1.5'/%3E%3Cellipse cx='90' cy='22.5' rx='4' ry='5.5' fill='%233a8fd1'/%3E%3Cellipse cx='88.8' cy='20.5' rx='1.2' ry='1.8' fill='%23fff' opacity='.7'/%3E%3Cg fill='%232f6b4f'%3E%3Cpath d='M0 3 l-3 3 M120 3 l3 3'/%3E%3C/g%3E%3C/svg%3E") 0 0/120px 34px repeat-x;animation:girlande 3.2s ease-in-out infinite alternate;
+  content:"";position:absolute;top:0;left:0;right:0;height:42px;z-index:1;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='42' viewBox='0 0 240 42'%3E%3Cg stroke-linejoin='round'%3E%3Cpath d='M0 -2H240V14Q220 23 200 14Q170 3 140 16Q110 27 80 14Q40 1 0 14Z' fill='%23ffffff'/%3E%3Cpath d='M240 14Q220 23 200 14Q170 3 140 16Q110 27 80 14Q40 1 0 14' fill='none' stroke='%23c3dcf0' stroke-width='1.2'/%3E%3Cpath d='M26 11L34 11L30 28 Z' fill='%23eef7fd' stroke='%23c3dcf0' stroke-width='1'/%3E%3Cpath d='M96 11L104 11L100 36 Z' fill='%23eef7fd' stroke='%23c3dcf0' stroke-width='1'/%3E%3Cpath d='M148 11L156 11L152 23 Z' fill='%23eef7fd' stroke='%23c3dcf0' stroke-width='1'/%3E%3Cpath d='M210 11L218 11L214 31 Z' fill='%23eef7fd' stroke='%23c3dcf0' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E") 0 0/240px 42px repeat-x;filter:drop-shadow(0 2px 3px rgba(60,110,160,.18));
 }
-@keyframes girlande{from{opacity:.8}to{opacity:1}}
+html[data-design="winter"] body::before{
+  content:"";position:absolute;bottom:0;left:0;right:0;height:34px;z-index:1;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='34' viewBox='0 0 300 34'%3E%3Cpath d='M0 36V20Q40 4 90 18Q140 30 190 14Q250 -2 300 20V36Z' fill='%23ffffff'/%3E%3Cpath d='M0 20Q40 4 90 18Q140 30 190 14Q250 -2 300 20' fill='none' stroke='%23c3dcf0' stroke-width='1.2'/%3E%3C/svg%3E") 0 100%/300px 34px repeat-x;
+}
 
 /* Im Vollbild zurücknehmen: Platz fürs Feld */
-html[data-design="winter"] body[data-vollbild]::after{display:none}
+html[data-design="winter"] body[data-vollbild]::after,html[data-design="winter"] body[data-vollbild]::before{display:none}
 html[data-design="winter"]:has(body[data-vollbild])::before,html[data-design="winter"]:has(body[data-vollbild])::after{display:none}
 
-@media (max-width:40rem){html[data-design="winter"] body::after{height:26px;background-size:90px 26px}}
+@media (max-width:40rem){html[data-design="winter"] body::after{height:32px;background-size:180px 32px}}
 @media (prefers-reduced-motion:reduce){
-  html[data-design="winter"]::before,html[data-design="winter"]::after,html[data-design="winter"] body::after,html[data-design="winter"] h1{animation:none}
+  html[data-design="winter"]::before,html[data-design="winter"]::after,html[data-design="winter"] h1{animation:none}
   html[data-design="winter"]::before,html[data-design="winter"]::after{will-change:auto;opacity:.5}
 }
 @media print{
-  html[data-design="winter"]::before,html[data-design="winter"]::after,html[data-design="winter"] body::after{display:none!important}
+  html[data-design="winter"]::before,html[data-design="winter"]::after,html[data-design="winter"] body::after,html[data-design="winter"] body::before{display:none!important}
   html[data-design="winter"] h1{background:none;color:#000;animation:none}
 }
 

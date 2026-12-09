@@ -85,7 +85,8 @@ am Seitenkopf (`body::after`) und eine Schneewehe am Seitenfuss (`body::before`)
 Panels sind frostig (weisser Innenrand, zarter Verlauf, Eiskristall in der Ecke). Ab und zu läuft ein
 Schneemann über den unteren Rand, fliegt ein Schneeball im Bogen durch das Bild oder fährt ein Skifahrer
 am rechten Rand hinab und zieht eine Spur in den Schnee (reine CSS-Animation mit langen Zyklen, Elemente
-legt `design.js` an; kein Einfluss auf Klicks). Die Zeichenfläche bleibt weiss. Bei «Bewegung reduzieren» stehen die Flocken still und die Gäste fehlen, im Vollbild und im
+legt `design.js` an; kein Einfluss auf Klicks). Mit der Taste **S** fährt der Skifahrer sofort, mit **F** läuft der Schneemann
+sofort (nur im Winter-Design, nicht beim Tippen in Editor und Feldern, nicht im Vollbild). Die Zeichenfläche bleibt weiss. Bei «Bewegung reduzieren» stehen die Flocken still und die Gäste fehlen, im Vollbild und im
 Druck entfällt die Dekoration. Löst man eine Kursaufgabe mit passender Zeichnung, steigen in Blüte
 Blumen auf, in Winter fallen ❄ ⛄ 🎄 ✨ (`TurtleDesign.erfolg()`, nicht bei «Bewegung reduzieren»).
 Ein weiteres Design: Block in `designs.css`, Eintrag in `DESIGNS` (`design.js`) und in

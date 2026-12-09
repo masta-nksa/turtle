@@ -52,11 +52,27 @@
   // Gäste im Winter (nur CSS-Animation, siehe designs.css): Schneemann, Schneeball, Skifahrer mit Spur
   function gast(klasse, html) { var e = document.createElement("div"); e.className = klasse; e.setAttribute("aria-hidden", "true"); e.innerHTML = html; return e; }
   var vorne = gast("winter-vorne", ""), hinten = gast("winter-hinten", "");
-  vorne.appendChild(gast("winter-schneemann", "<span>⛄</span>"));
+  var mann = vorne.appendChild(gast("winter-schneemann", "<span>⛄</span>"));
   vorne.appendChild(gast("winter-ball", "<i></i>"));
-  vorne.appendChild(gast("winter-ski", "⛷️"));
-  hinten.appendChild(gast("winter-spur", ""));
+  var ski = vorne.appendChild(gast("winter-ski", "⛷️"));
+  var spur = hinten.appendChild(gast("winter-spur", ""));
   document.body.appendChild(vorne); document.body.appendChild(hinten);
+  // Taste S: Skifahrer, Taste F: Schneemann sofort (nur im Winter, nicht beim Tippen, nicht im Vollbild)
+  function sofort(teile, ms) {
+    teile.forEach(function (e) { e.classList.remove("sofort"); });
+    void document.body.offsetWidth;
+    teile.forEach(function (e) { e.classList.add("sofort"); });
+    setTimeout(function () { teile.forEach(function (e) { e.classList.remove("sofort"); }); }, ms);
+  }
+  document.addEventListener("keydown", function (ev) {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.repeat || aktuell() !== "winter" || KEINE_BEWEGUNG) return;
+    if (document.body.hasAttribute("data-vollbild")) return;
+    var t = ev.target;
+    if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable || (t.closest && t.closest(".CodeMirror")))) return;
+    var k = (ev.key || "").toLowerCase();
+    if (k === "s") sofort([ski, spur], 20500);
+    else if (k === "f") sofort([mann], 6200);
+  });
   anwenden(gewaehlt() || automatisch());
 
   // Im Kurs stehen oben rechts schon Knöpfe (Übersicht, Konzepte, ⋯): dort reiht sich der Knopf ein,

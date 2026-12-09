@@ -106,6 +106,10 @@ html[data-design="winter"] .winter-hinten{z-index:-1}
   border-left:2px solid rgba(120,160,195,.5);border-right:2px solid rgba(120,160,195,.5);
   clip-path:inset(0 0 100% 0);animation:skispur 97s linear 41s infinite}
 @keyframes skispur{0%{clip-path:inset(0 0 100% 0);opacity:1}8%{clip-path:inset(0 0 0 0);opacity:1}14%{clip-path:inset(0 0 0 0);opacity:.9}20%,100%{clip-path:inset(0 0 0 0);opacity:0}}
+/* Taste S / F: sofort starten (design.js setzt «sofort») */
+.winter-schneemann.sofort{animation:schneemann 61s linear 0s 1}
+.winter-ski.sofort{animation:skifahrt 97s linear 0s 1}
+.winter-spur.sofort{animation:skispur 97s linear 0s 1}
 body[data-vollbild] .winter-vorne,body[data-vollbild] .winter-hinten{display:none!important}
 @media (prefers-reduced-motion:reduce){html[data-design="winter"] .winter-vorne,html[data-design="winter"] .winter-hinten{display:none}}
 @media print{.winter-vorne,.winter-hinten{display:none!important}}

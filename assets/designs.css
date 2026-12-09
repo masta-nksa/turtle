@@ -79,6 +79,37 @@ html[data-design="winter"] body::before{
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='34' viewBox='0 0 300 34'%3E%3Cpath d='M0 36V20Q40 4 90 18Q140 30 190 14Q250 -2 300 20V36Z' fill='%23ffffff'/%3E%3Cpath d='M0 20Q40 4 90 18Q140 30 190 14Q250 -2 300 20' fill='none' stroke='%23c3dcf0' stroke-width='1.2'/%3E%3C/svg%3E") 0 100%/300px 34px repeat-x;
 }
 
+/* Frostige Panels: weisser Innenrand, zarter Eisverlauf, Eiskristall in der Ecke */
+html[data-design="winter"] .bk-bau,html[data-design="winter"] .bk-lauf,html[data-design="winter"] .bk-aufgabe,html[data-design="winter"] .bk-pfad{
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg stroke='%239cc4e4' stroke-width='1.3' stroke-linecap='round' fill='none' opacity='.55'%3E%3Cpath d='M56 0L26 30M56 0H28M56 0V28M48 0L40 8M56 8L48 16M42 14L34 14M44 20L44 12M36 22L30 22M30 36L28 30M22 34L26 30'/%3E%3C/g%3E%3C/svg%3E") right 0 top 0/56px 56px no-repeat,linear-gradient(180deg,#ffffff 0,#f5faff 100%);
+  border-color:#bcd6ea;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.85),0 6px 18px rgba(70,120,170,.12);
+}
+html[data-design="winter"] body[data-vollbild] .bk-bau,html[data-design="winter"] body[data-vollbild] .bk-lauf{box-shadow:none}
+
+/* Gelegentliche Gäste (design.js legt die Elemente an): Schneemann, Schneeball, Skifahrer.
+   Lange Zyklen, nur kurz sichtbar; nur transform (Spur: clip-path); ohne Wirkung auf Klicks. */
+.winter-vorne,.winter-hinten{display:none}
+html[data-design="winter"] .winter-vorne,html[data-design="winter"] .winter-hinten{display:block;position:fixed;inset:0;pointer-events:none;overflow:hidden}
+html[data-design="winter"] .winter-vorne{z-index:4}
+html[data-design="winter"] .winter-hinten{z-index:-1}
+.winter-schneemann{position:absolute;left:0;bottom:6px;font-size:2rem;line-height:1;animation:schneemann 61s linear 14s infinite;transform:translate3d(-80px,0,0)}
+.winter-schneemann span{display:block;animation:wackeln .7s ease-in-out infinite alternate}
+@keyframes schneemann{0%{transform:translate3d(-80px,0,0)}9%{transform:translate3d(calc(100vw + 80px),0,0)}100%{transform:translate3d(calc(100vw + 80px),0,0)}}
+@keyframes wackeln{from{transform:rotate(-7deg) translateY(0)}to{transform:rotate(7deg) translateY(-4px)}}
+.winter-ball{position:absolute;left:0;bottom:12vh;animation:ballx 43s linear 27s infinite;transform:translate3d(-30px,0,0)}
+.winter-ball i{display:block;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#e9f4fc 55%,#bcd6ea 100%);box-shadow:0 1px 3px rgba(60,110,160,.35);animation:bally 43s ease-out 27s infinite;transform:translate3d(0,0,0)}
+@keyframes ballx{0%{transform:translate3d(-30px,0,0)}5%{transform:translate3d(calc(100vw + 30px),0,0)}100%{transform:translate3d(calc(100vw + 30px),0,0)}}
+@keyframes bally{0%{transform:translate3d(0,0,0);animation-timing-function:ease-out}2.5%{transform:translate3d(0,-36vh,0);animation-timing-function:ease-in}5%,100%{transform:translate3d(0,20vh,0)}}
+.winter-ski{position:absolute;top:-16px;right:12px;font-size:1.6rem;line-height:1;animation:skifahrt 97s linear 41s infinite;transform:translate3d(0,-40px,0)}
+@keyframes skifahrt{0%{transform:translate3d(0,-40px,0)}8%{transform:translate3d(0,calc(100vh + 40px),0)}100%{transform:translate3d(0,calc(100vh + 40px),0)}}
+.winter-spur{position:absolute;top:0;right:20px;width:9px;height:100%;opacity:0;
+  border-left:2px solid rgba(120,160,195,.5);border-right:2px solid rgba(120,160,195,.5);
+  clip-path:inset(0 0 100% 0);animation:skispur 97s linear 41s infinite}
+@keyframes skispur{0%{clip-path:inset(0 0 100% 0);opacity:1}8%{clip-path:inset(0 0 0 0);opacity:1}14%{clip-path:inset(0 0 0 0);opacity:.9}20%,100%{clip-path:inset(0 0 0 0);opacity:0}}
+body[data-vollbild] .winter-vorne,body[data-vollbild] .winter-hinten{display:none!important}
+@media (prefers-reduced-motion:reduce){html[data-design="winter"] .winter-vorne,html[data-design="winter"] .winter-hinten{display:none}}
+@media print{.winter-vorne,.winter-hinten{display:none!important}}
+
 /* Im Vollbild zurücknehmen: Platz fürs Feld */
 html[data-design="winter"] body[data-vollbild]::after,html[data-design="winter"] body[data-vollbild]::before{display:none}
 html[data-design="winter"]:has(body[data-vollbild])::before,html[data-design="winter"]:has(body[data-vollbild])::after{display:none}

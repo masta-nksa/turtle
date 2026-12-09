@@ -49,6 +49,14 @@
   }
   knopf.addEventListener("click", function () { var z = knopf.dataset.ziel; speichern(z); anwenden(z); });
   document.body.appendChild(knopf);
+  // Gäste im Winter (nur CSS-Animation, siehe designs.css): Schneemann, Schneeball, Skifahrer mit Spur
+  function gast(klasse, html) { var e = document.createElement("div"); e.className = klasse; e.setAttribute("aria-hidden", "true"); e.innerHTML = html; return e; }
+  var vorne = gast("winter-vorne", ""), hinten = gast("winter-hinten", "");
+  vorne.appendChild(gast("winter-schneemann", "<span>⛄</span>"));
+  vorne.appendChild(gast("winter-ball", "<i></i>"));
+  vorne.appendChild(gast("winter-ski", "⛷️"));
+  hinten.appendChild(gast("winter-spur", ""));
+  document.body.appendChild(vorne); document.body.appendChild(hinten);
   anwenden(gewaehlt() || automatisch());
 
   // Im Kurs stehen oben rechts schon Knöpfe (Übersicht, Konzepte, ⋯): dort reiht sich der Knopf ein,

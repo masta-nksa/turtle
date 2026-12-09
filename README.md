@@ -82,7 +82,10 @@ Regel in `design-start.js` und `design.js`). `assets/design-start.js` setzt das 
 Winter dekoriert nur mit CSS und SVG (Data-URIs in `designs.css`, keine Fremddateien): zwei Ebenen
 fallender Schnee fest hinter dem Inhalt (`html::before/::after`, nur `transform`), eine Schneedecke mit Eiszapfen
 am Seitenkopf (`body::after`) und eine Schneewehe am Seitenfuss (`body::before`), Eisschimmer im Titel, ❄ vor der Kopfzeile. Die
-Zeichenfläche bleibt weiss. Bei «Bewegung reduzieren» stehen die Flocken still, im Vollbild und im
+Panels sind frostig (weisser Innenrand, zarter Verlauf, Eiskristall in der Ecke). Ab und zu läuft ein
+Schneemann über den unteren Rand, fliegt ein Schneeball im Bogen durch das Bild oder fährt ein Skifahrer
+am rechten Rand hinab und zieht eine Spur in den Schnee (reine CSS-Animation mit langen Zyklen, Elemente
+legt `design.js` an; kein Einfluss auf Klicks). Die Zeichenfläche bleibt weiss. Bei «Bewegung reduzieren» stehen die Flocken still und die Gäste fehlen, im Vollbild und im
 Druck entfällt die Dekoration. Löst man eine Kursaufgabe mit passender Zeichnung, steigen in Blüte
 Blumen auf, in Winter fallen ❄ ⛄ 🎄 ✨ (`TurtleDesign.erfolg()`, nicht bei «Bewegung reduzieren»).
 Ein weiteres Design: Block in `designs.css`, Eintrag in `DESIGNS` (`design.js`) und in

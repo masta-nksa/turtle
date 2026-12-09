@@ -23,6 +23,7 @@ assets/befehle.js         Kurzreferenz und Konzepte für Doku und Kurzhilfe, Suc
 assets/kurs.js            Kursadresse auflösen, kurs.json prüfen, Texte zerlegen (ohne DOM)
 assets/pruefung.js        Zeichnung mit dem Zielbild vergleichen, Zielbild-Werkzeug (ohne DOM)
 assets/kursmodus.js       Kursmodus: Reihen, Aufgaben, Fortschritt (nur mit ?kurs=…)
+assets/arena*.js/.css       Arena «Kampfschneemann» (arena.html, laufzeit/arena.html)
 assets/design*.js/.css    Designs Klassisch, Blüte und Winter mit Umschalter (wie in Kara)
 laufzeit/skulpt.html      führt das Programm aus (Sandbox-iframe)
 sw.js                     Service Worker für den Offline-Betrieb
@@ -92,6 +93,31 @@ Druck entfällt die Dekoration. Löst man eine Kursaufgabe mit passender Zeichnu
 Blumen auf, in Winter fallen ❄ ⛄ 🎄 ✨ (`TurtleDesign.erfolg()`, nicht bei «Bewegung reduzieren»).
 Ein weiteres Design: Block in `designs.css`, Eintrag in `DESIGNS` (`design.js`) und in
 `design-start.js` freigeben.
+
+## Arena «Kampfschneemann»
+
+Zusatzprojekt: `arena.html` (auch über `?arena`, die Hauptseite leitet weiter). Man programmiert einen
+Schneemann, der in einem runden Ring gegen einen anderen kämpft. Das Programm beginnt mit
+`from kampf import *` und nutzt `vor(n)`, `drehe_links(w)`, `drehe_rechts(w)`, `warte(n)`, `wirf()`,
+`ducke()` und die Abfragen `abstand()`, `winkel_zum_gegner()`, `am_rand()`, `leben()`, `energie()`,
+`gegner_leben()` (jede Abfrage kostet einen Tick).
+
+- **Level 1–6** vom Einfachen zum Schwierigen: Bewegen, Werfen, Schleifen, Sensoren und `if`, Ducken
+  und Energie, Meisterkampf. Jedes Level schaltet Befehle frei (ein gesperrter Befehl meldet «gibt es
+  erst ab Level n») und hat einen Bot als Gegner (kurze Python-Programme in `assets/arenakern.js`).
+  Wer gewinnt (K. o. oder mehr Leben nach 1800 Ticks), schaltet das nächste Level frei
+  (`turtle.arena.v1`). Das **Duell** ist immer offen, alle Befehle sind frei.
+- **Duell**: «Link zu meinem Schneemann kopieren» (`#kaempfer=…`, LZString wie beim Teilen der
+  Programme). Wer den Link öffnet, sieht den Code und kann ihn «als Gegner laden»; gestartet wird nie
+  von selbst. Gekämpft wird lokal und deterministisch (gleiche Programme, gleicher Ausgang): Die
+  Plätze im Ring ergeben sich aus der Reihenfolge der beiden Programme, nicht aus dem Absender. Zum
+  Vergleich tauschen beide ihre Links.
+- **Technik**: `assets/arenakern.js` enthält die Regeln ohne DOM (mit node testbar). `assets/arena.js`
+  ist der Schiedsrichter: Pro Schneemann läuft ein Sandbox-iframe (`laufzeit/arena.html`, Skulpt, Modul
+  `kampf`); jeder Befehl wartet auf die Antwort der Seite. Ein Tick läuft erst, wenn beide Programme
+  einen Befehl abgegeben haben oder beschäftigt sind. Ein Programm ohne Befehl (Endlosschleife) wird
+  nach 6 s angehalten. Tempo-Regler wie in der Turtle, «Turbo» rechnet ohne Wartezeit.
+- Offen: Einträge in Doku/Kurzhilfe/Fehlerhilfe, Arena im Kursmodus.
 
 ## Kurzhilfe
 

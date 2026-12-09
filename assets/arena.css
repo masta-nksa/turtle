@@ -1,0 +1,38 @@
+/* ============================================================
+   arena.css – Arena «Kampfschneemann» (arena.html). Farben und Klassen wie im Rest des Tools.
+   ============================================================ */
+.ar-zurueck{margin:0;font-size:.85rem}
+.ar-zurueck a{color:var(--accent)}
+.ar-level{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ar-level .bk-reihe:disabled{opacity:.45;cursor:default}
+.ar-neu{margin-top:6px!important;font-size:.85rem;color:var(--ink-soft)}
+.ar-neu code,.ar-befehle code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85em}
+.ar-duell{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.ar-duell[hidden]{display:none}
+.ar-name{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--ink-soft);max-width:280px}
+.ar-name input{font:inherit;padding:8px 10px;min-height:40px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.ar-befehle table{border-collapse:collapse;font-size:.85rem;margin:6px 0}
+.ar-befehle td{padding:3px 10px 3px 0;vertical-align:top}
+.ar-befehle tr.gesperrt{opacity:.5}
+
+.ar-ring{position:relative;width:100%;aspect-ratio:1;max-height:70vh;margin:0 auto;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#eaf4fb}
+.ar-ring svg{display:block;width:100%;height:100%}
+.ar-ringfeld{fill:#fff;stroke:#9cc4e4;stroke-width:5}
+.ar-rand{fill:none;stroke:#cfe4f5;stroke-width:14}
+.ar-name-schild{font:600 11px "IBM Plex Sans",sans-serif;fill:#14283c;text-anchor:middle}
+.ar-ball{fill:#fff;stroke:#7fb0d8;stroke-width:1.5}
+.ar-koerper{fill:#fff;stroke:#7fa6c6;stroke-width:2}
+.ar-kopf{fill:#fff;stroke:#7fa6c6;stroke-width:2}
+.ar-nase{fill:#e8761f}
+.ar-schal0{fill:none;stroke:#1a68a0;stroke-width:4}
+.ar-schal1{fill:none;stroke:#c8323c;stroke-width:4}
+.ar-duckt{opacity:.55}
+
+.ar-anzeige{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.ar-leiste{display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:var(--ink-soft);min-width:0}
+.ar-leiste b{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ar-balken{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.ar-balken i{display:block;height:100%;width:100%;background:var(--ok);transform-origin:left;transition:transform .1s linear}
+.ar-balken.energie i{background:var(--accent)}
+.ar-balken.gegner i{background:var(--no)}
+@media (prefers-reduced-motion:reduce){.ar-balken i{transition:none}}

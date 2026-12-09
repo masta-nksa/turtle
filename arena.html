@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kampfschneemann – Turtle</title>
+<meta name="description" content="Programmieren Sie einen Kampfschneemann in Python und lassen Sie ihn in der Arena antreten.">
+<link rel="icon" href="assets/favicon.svg">
+<script src="assets/design-start.js"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="vendor/codemirror.css">
+<link rel="stylesheet" href="assets/basis.css">
+<link rel="stylesheet" href="assets/oberflaeche.css">
+<link rel="stylesheet" href="assets/turtle.css">
+<link rel="stylesheet" href="assets/arena.css">
+<link rel="stylesheet" href="assets/designs.css">
+</head>
+<body>
+<div class="bk" id="bk">
+  <header class="bk-kopf-seite">
+    <span class="eyebrow">Turtle · Arena</span>
+    <h1>Kampfschneemann</h1>
+    <p class="lead">Programmieren Sie einen Schneemann, der im Ring kämpft: erst Schritte und Drehungen, dann Schleifen, Sensoren und Entscheidungen. Im Duell treten Sie gegen den Schneemann einer Kollegin oder eines Kollegen an.</p>
+    <p class="ar-zurueck"><a href="./">‹ Zurück zur Turtle</a></p>
+  </header>
+
+  <section class="bk-aufgabe" aria-labelledby="levelTitel">
+    <div class="ar-level" id="levelWahl" role="group" aria-label="Level"></div>
+    <h2 id="levelTitel"></h2>
+    <p id="levelZiel"></p>
+    <p class="ar-neu" id="levelNeu"></p>
+    <div class="ar-duell" id="duellBox" hidden>
+      <label class="ar-name">Ihr Name im Ring <input type="text" id="meinName" maxlength="30" autocomplete="off" placeholder="z. B. Frosti"></label>
+      <p id="gegnerText"></p>
+      <div class="bk-challenge">
+        <button type="button" class="bk-knopf" id="knopfLink">Link zu meinem Schneemann kopieren</button>
+        <button type="button" class="bk-knopf" id="knopfGegnerWeg" hidden>Gegner entfernen</button>
+        <input type="text" class="bk-ch-link" id="linkFeld" readonly hidden aria-label="Link zu meinem Schneemann">
+        <p class="bk-ch-meldung" id="linkMeldung" role="status" aria-live="polite" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="bk-raster">
+    <section class="bk-bau" aria-labelledby="bauTitel">
+      <div class="tu-sektionkopf"><h2 id="bauTitel">Programm</h2></div>
+      <div class="bk-leiste">
+        <span class="tu-gespeichert" id="gespeichert" role="status" aria-live="polite"></span>
+        <span class="bk-leiste-knoepfe"><button type="button" class="bk-knopf" id="knopfStartcode">Zurück zum Startcode</button></span>
+      </div>
+      <div class="tu-editor"><textarea id="code" aria-label="Python-Programm des Schneemanns"></textarea></div>
+      <details class="bk-hinweis ar-befehle">
+        <summary>Befehle</summary>
+        <div id="befehle"></div>
+      </details>
+    </section>
+
+    <section class="bk-lauf" aria-labelledby="ringTitel">
+      <div class="tu-sektionkopf"><h2 id="ringTitel">Ring</h2></div>
+      <div class="ar-ring" id="ringBox">
+        <svg id="ring" viewBox="-230 -230 460 460" role="img" aria-label="Der Ring mit den beiden Schneemännern"></svg>
+      </div>
+      <div class="ar-anzeige" id="anzeige"></div>
+      <div class="bk-steuerung">
+        <button type="button" class="bk-knopf primaer" id="knopfStart">Kampf starten</button>
+        <button type="button" class="bk-knopf" id="knopfReset">Zurücksetzen</button>
+        <label class="bk-tempo">Tempo
+          <input type="range" id="tempo" min="1" max="7" step="1" value="3" aria-valuetext="mittel">
+          <span class="bk-tempo-skala" aria-hidden="true"><span>langsam</span><span>schnell</span></span>
+        </label>
+      </div>
+      <p class="bk-schritt" id="zustand" aria-live="polite"></p>
+      <div class="bk-meldung" id="meldung" role="status" aria-live="polite" hidden></div>
+      <div class="tu-ausgabe-kopf"><h2 id="ausgabeTitel">Ausgabe</h2></div>
+      <pre class="tu-ausgabe" id="ausgabe" aria-labelledby="ausgabeTitel" aria-live="polite"></pre>
+    </section>
+  </div>
+</div>
+
+<dialog class="bk-bild tu-dialog" id="importDialog" aria-labelledby="importTitel">
+  <h2 id="importTitel">Gegner erhalten</h2>
+  <p class="bk-bild-hilfe" id="importText"></p>
+  <pre class="tu-vorschau" id="importCode"></pre>
+  <div class="bk-bild-knoepfe">
+    <button type="button" class="bk-knopf primaer" id="importJa">Als Gegner laden</button>
+    <button type="button" class="bk-knopf" id="importNein">Ablehnen</button>
+  </div>
+</dialog>
+
+<script src="vendor/codemirror.js"></script>
+<script src="vendor/python.js"></script>
+<script src="vendor/closebrackets.js"></script>
+<script src="vendor/matchbrackets.js"></script>
+<script src="vendor/lz-string.min.js"></script>
+<script src="assets/arenakern.js"></script>
+<script src="assets/arena.js"></script>
+<script src="assets/design.js"></script>
+</body>
+</html>
